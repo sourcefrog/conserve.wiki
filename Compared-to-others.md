@@ -19,6 +19,12 @@ some of them by design:
 
 * Performance is unpredictable and sometimes bad.
 
+* for decent performance, requires sometimes doing a full backup; but in fact you may often have some files that never change and copying them all the way up seems redundant
+
+* until the first full backup completes, you can't restore anything?
+
+* can resume backups but this seems particularly buggy?
+
 ## Obnam
 
 obnam format too complex? Otherwise looks pretty good.
