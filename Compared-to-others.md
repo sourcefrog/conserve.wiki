@@ -31,7 +31,18 @@ obnam format too complex? Otherwise looks pretty good.
 
 ## rsync
 
-* requires smart counterparty
-* recent versions don't require sending a whole file list before sending files but it does always start scanning the whole filesystem from scratch, so a short run may not make progress
+In some ways a very good option:
+
+* fairly quickly makes incremental progress
+* recovers cleanly and seamlessly after interruption - but not perfectly, since it does always start scanning from the start
+* has this "piecewise-robust"
+
+However, has some problems with writing to dumb cloud storage:
+
+* requires a smart server
 * stores files unpacked so can't encrypt and can only represent things the destination filesystem can represent (usernames, permissions, etc)
 * no builtin incremental backup capabilities (though you can make hard-linked trees using some external script)
+
+And not perfect at incremental operation:
+
+* recent versions don't require sending a whole file list before sending files but it does always start scanning the whole filesystem from scratch, so a short run may not make progress
