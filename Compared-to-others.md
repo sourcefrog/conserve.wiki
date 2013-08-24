@@ -11,20 +11,44 @@ you not to use them, but rather to explain why it's worth writing Conserve too.
 some of them by design:
 
 * Verification and restoring a single file requires reading the whole archive.
-  * Somewhat inherent in having a layer at which the whole backup is represented as one tar file, which [makes it hard to seek into the middle](http://en.wikipedia.org/wiki/Tar_(computing)#Random_access). Perhaps not impossible to fix, if it is possible to look at the middle of a tar file and seek forward until finding the next header? Could add an index of blocks to help with this: perhaps say which file and which position within that file. 
-  * rdiff also done at whole-tar level
+  * Somewhat inherent in having a layer at which the whole backup is represented as one tar file, which does not support random access. This is perhaps not impossible to fix, if we change the format to add an index of blocks and locations within that block.
+  * rdiff also done at whole-tar level so even having an index will not help with random access to anything but a full backup.
 
 * I have experienced Duplicity bugs that make the archive unreadable and,
   although it is based on simpler underlying formats (rdiff, rdiffdir, tar, etc)
   it is still hard in practice to recover.
 
 * Performance is unpredictable and sometimes bad.
+  * Seems partly due to the caching layer? In Conserve we will not rely on a cache (there may be one later) but rather try to reduce the number of files that need to be seen at all for any operation.
+  * For example a FUSE filesystem needs to list directories and retrieve individual files. Doing this on the Duplicity format would be unreasonably slow - at best, possible for modest-sized local backups with aggressive caching.
 
-* for decent performance, requires sometimes doing a full backup; but in fact you may often have some files that never change and copying them all the way up seems redundant
+* For decent performance, requires sometimes doing a full backup; but in fact you may often have some files that never change and copying them all the way up seems redundant.
+  * Conserve does still have a full-backup tier. It should need to be re-written less often, because there are multiple layers on top of it, not a single chain, therefore performance should degrade as something more like `O(log n_backups)` rather than `O(n)`. Perhaps we can avoid that in Duplicity, by rearranging and garbage-collecting blocks in the archive? It is worth investigating though it seems at risk of complexity, or doing too many round trips, or avoiding the desirable property of not re-writing existing data.  
 
-* until the first full backup completes, you can't restore anything?
+* Until the first full backup completes, you can't restore anything?
+  * But this could in principle be fixed in code without needing a format change: the data is all there and readable.
 
-* can resume backups but this seems particularly buggy?
+* Can resume backups but this seems particularly buggy?
+  * This too is a code bug not a format bug, though I have a not-rationally-justified feeling the caching interacting with this is complicated.
+
+There is, in fact, a page about [replacing tar in Duplicity](http://duplicity.nongnu.org/new_format.html) and Conserve should try to address all of them:
+
+* *Not indexed*
+  * Conserve proposes a two-level index within each band: one giving the first name within each block, and the other listing the filenames in the block.  So to search for a filename in a band, we need to read the band index (fairly concise but proportional to the band size), which will identify the block in which it might be present; then that immediately says which data block to read.  To find the most recent version of a filename across all bands, we'll have to search back down the stack, so typically repeating this at say four layers.  For reading a single known filename we could perhaps add a Bloom filter per band.
+
+* *Not seek()able inside container: Because tar does not support encryption/compression on the inside of archives, tarballs nowadays are usually post-processed with gzip or similar. However, once compressed, the tar archive becomes opaque, and it is impossible to seek around inside. Thus if you want to extract the last file in a huge .tar.gz or .tar.gpg archive, it is necessary to read through all the prior data in the archive and discard it!*
+  * Addressed in Conserve by doing compression at the block level (say 10MB), and having pointers into that content: so to read the last file, you need to identify which block it's in, read and uncompress that whole block, and then pick out the relevant part.
+
+* *Doesn't support many filesystem features: Tar also doesn't have support for many features of modern filesystems including access control lists (ACLs), extended attributes (EAs), resource forks or other metadata (as on MacOS for instance), or encoding types for filenames (e.g. UTF-8 vs ascii). The format does not lend itself to extension so adding these features will probably not be easy.*
+  * Fairly easy to do in Conserve because we're not bound to the tar format, and it's easy to add new fields to the protobufs.
+
+* *General cruft: There are some legacy features of tar that make it a pain to work with.*
+  * Not a problem
+
+* *duplicity already doesn't use straight tar*
+  * Not a problem. 
+
+The proposal for replacing tar with a more block-oriented format is not dissimilar to the Conserve approach.
 
 ## Obnam
 
