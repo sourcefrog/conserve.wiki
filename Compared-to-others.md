@@ -7,15 +7,16 @@ you not to use them, but rather to explain why it's worth writing Conserve too.
 
 ## Duplicity
 
-Duplicity addresses a similar case of backup to cloud or dumb servers, and
-uses librsync delta compression.  But it fails several Conserve manifesto items,
+[Duplicity](http://duplicity.nongnu.org/features.html) addresses a similar case of backup to cloud or dumb servers, and uses librsync delta compression.  But it fails several Conserve manifesto items,
 some of them by design:
 
-* Verification and restoring a single file requires reading the whole archive
+* Verification and restoring a single file requires reading the whole archive.
+  * Somewhat inherent in having a layer at which the whole backup is represented as one tar file, which [makes it hard to seek into the middle](http://en.wikipedia.org/wiki/Tar_(computing)#Random_access). Perhaps not impossible to fix, if it is possible to look at the middle of a tar file and seek forward until finding the next header? Could add an index of blocks to help with this: perhaps say which file and which position within that file. 
+  * rdiff also done at whole-tar level
 
 * I have experienced Duplicity bugs that make the archive unreadable and,
   although it is based on simpler underlying formats (rdiff, rdiffdir, tar, etc)
-  it is still hard in practice to recover
+  it is still hard in practice to recover.
 
 * Performance is unpredictable and sometimes bad.
 
