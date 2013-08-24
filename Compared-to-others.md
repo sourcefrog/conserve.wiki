@@ -71,3 +71,11 @@ However, has some problems with writing to dumb cloud storage:
 And not perfect at incremental operation:
 
 * recent versions don't require sending a whole file list before sending files but it does always start scanning the whole filesystem from scratch, so a short run may not make progress
+
+## Bacula
+
+[Bacula storage format](http://www.bacula.org/2.4.x-manuals/en/developers/Storage_Media_Output_Format.html) seems very tape-oriented, with no random access. 
+
+Does have the interesting feature of recording inaccessible files in the backup and _why_ they were inaccessible: permission denied, etc.
+
+TODO: More study
