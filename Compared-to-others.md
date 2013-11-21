@@ -56,21 +56,33 @@ obnam format too complex? Otherwise looks pretty good.
 
 ## rsync
 
+As well as plain rsync, there are many systems built on rsync to pre-configure it for backups or to present a nicer interface. One example is [Back in Time](http://backintime.le-web.org/documentation/).
+
 In some ways a very good option:
 
-* fairly quickly makes incremental progress
-* recovers cleanly and seamlessly after interruption - but not perfectly, since it does always start scanning from the start
-* has this "piecewise-robust"
+* Very fast at copying just the changes to modified files.
+* Very good at pipelining to fill high-latency networks.
+* Each file that's copied is immediately accessible, and backups can restore by copying the next file.
+* Since the tree is stored unpacked, you can directly copy files or subtrees out, and can also use tools like diff and grep directly on the tree.
+* If the archive is damaged, you can still copy out some parts of the tree.
 
-However, has some problems with writing to dumb cloud storage:
+But there are some drawbacks:
 
-* requires a smart server
-* stores files unpacked so can't encrypt and can only represent things the destination filesystem can represent (usernames, permissions, etc)
-* no builtin incremental backup capabilities (though you can make hard-linked trees using some external script)
+* rsync requires a smart server and can't be used with dumb cloud storage.
+* Stores files unpacked, unencrypted, and uncompressed (unless, of course, this is done by the underlying filesystem)
+* Can only represent things the destination filesystem can represent (usernames, permissions, etc) - however, some systems built on top of rsync such as Back in Time can store them externally
+* The backup archive files will be writable (when the source files are writable) by the same user. So, it is fairly easy to accidentally and silently modify something in the archive.
+* There is no overall stored checksum so no way to tell if the archive has been modified or damaged since the backup was made.
+
+rsync has no built-in mechanism to keep multiple increments of a backup. The typical practice is to build a tree of hardlinks, and rsync can be configured to automatically break the hardlinks when the files change. This has some drawbacks:
+
+* If a small change is made to a large file, only the delta will be sent across the network. However, it will use disk space for a new entire copy.
+* It is not easy to see how much space each increment uses (though this can in principle be scripted.)
+* One might like to backup to USB, Windows, or CIFS filesystems that don't support (or expose) hardlinks.
 
 And not perfect at incremental operation:
 
-* recent versions don't require sending a whole file list before sending files but it does always start scanning the whole filesystem from scratch, so a short run may not make progress
+* Recent versions don't require sending a whole file list before sending files but it does always start scanning the whole filesystem from scratch, so a short run may not make progress
 
 ## Bacula
 
