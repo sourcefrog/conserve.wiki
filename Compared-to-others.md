@@ -54,6 +54,14 @@ The proposal for replacing tar with a more block-oriented format is not dissimil
 
 obnam format too complex? Otherwise looks pretty good.
 
+**TODO: More details.**
+
+## Bup
+
+Stores whole snapshots; requires storing a whole snapshot?
+
+**TODO: Details.**
+
 ## rsync
 
 As well as plain rsync, there are many systems built on rsync to pre-configure it for backups or to present a nicer interface. One example is [Back in Time](http://backintime.le-web.org/documentation/).
