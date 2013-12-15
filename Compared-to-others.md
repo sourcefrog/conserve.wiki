@@ -58,9 +58,25 @@ obnam format too complex? Otherwise looks pretty good.
 
 ## Bup
 
-Stores whole snapshots; requires storing a whole snapshot?
+https://github.com/apenwarr/bup/blob/master/DESIGN
 
-**TODO: Details.**
+Stores into git pack files but breaks files based on a rolling checksum.
+
+> [bup layers on the git format]  in order to address two deficiencies in git when used for large backups, namely a) git bogs down and crashes if you give it really large files; b) git is too slow when you give it too many files; and c) git doesn't store detailed filesystem metadata.
+
+**TODO: More details.**
+
+* Will do well on large files with incremental changes by breaking them into a tree of content-addressed blocks, which is a bit hand-wavey in Conserve.
+  * Running xdelta on huge files is too slow so we shouldn't count on it.
+  * But breaking based on rolling checksums may be very reasonable.
+* Blocks identified by SHA and collisions will be lost. (Which is incredibly unlikely but perhaps still not something you want in a backup system.)
+* Huge numbers of packfiles with multiple layers of indexing on top to get decent performance. But apparently performance actually is decent with that?
+* Separate "find files to back up" phase from actually copying them so that progress for the second part is accurate. Interesting idea.
+* Does need a smart server -- though maybe that could be fixed without changing the format, or is not a compelling reason.
+* Packfiles are entangled; no support for removing old backups; perhaps removing them will be risky?
+
+So what is actually wrong or needs to be fixed relative to Bup, if anything?
+
 
 ## rsync
 
