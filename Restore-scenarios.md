@@ -1,5 +1,13 @@
 What emergencies is a backup system actually supposed to preserve you from? How would Conserve cope with each of them?
 
+See for example this [Google tech talk on backups](http://www.youtube.com/watch?v=eNliOm9NtCM):
+
+ * There are a lot more bugs in code than there are asteroid impacts.
+ * Merely storing multiple copies doesn't protect against bugs or operator errors.
+ * Local copies don't protect against site outages
+ * Diversity in storage technology (hardware and software) protects against bugs
+ * Have to actually restore them, to disk, using the real restore path
+
 # Malicious deletion of data
 
 Someone breaks into your account, and deletes (or encrypts) the files.
