@@ -82,3 +82,10 @@ cleaner to have a separate
 [`BlockDir`](https://github.com/sourcefrog/conserve/blob/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf/src/block.rs#L80)
 which knows about the directory structure and consumes the `BlockWriter`.
 Rust lifetimes, again, are awkward at first but create positive design pressure.
+
+[`if let`](https://github.com/sourcefrog/conserve/commit/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf#diff-b1607da6957d03867e9890bd2f395e26R108)
+is nice here for error handling: if `create_dir` returns an error and the error is not
+`AlreadyExists`, return it.
+
+I started using a type alias, [`type BlockHash = String`](https://github.com/sourcefrog/conserve/commit/02021976eb312f73ec6174925d2512e86c88ebcc)
+to be more descriptive in the API. It's interchangeable with a regular `String`.
