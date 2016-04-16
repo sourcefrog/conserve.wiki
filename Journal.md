@@ -38,7 +38,7 @@ has a security risk: insertions into files, moving the rest of the data along
 is rare for large files.  So Conserve uses a degenerate case of rdiff: it
 matches only data with the same strong hash, aligned on a block boundary.
 
-The start of this is implemented in sourcefrog/conserve@5784c153dfc38349be0353754f6371f4bc7989e1,
+The start of this is implemented in 
 a simple [`BlockWriter`
 class](https://github.com/sourcefrog/conserve/blob/5784c153dfc38349be0353754f6371f4bc7989e1/src/block.rs)
 that compresses and accumulates the hash of what was written to it.
