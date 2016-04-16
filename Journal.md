@@ -53,4 +53,4 @@ storage structure.
 
 In writing this I realized the description of versioning semantics
 was not so clear and consistent, so I updated that in
-sourcefrog/conserve@d09d08c93b39dd7b41613e8e1f8786a440a79f03.
+https://github.com/sourcefrog/conserve/commit/d09d08c93b39dd7b41613e8e1f8786a440a79f03.
