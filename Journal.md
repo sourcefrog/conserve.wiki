@@ -49,7 +49,7 @@ fit in memory on typical machines.  (Let's say, 1GB or less.)
 
 In writing this I realized the description of versioning semantics
 was not so clear and consistent, so I updated that in
-https://github.com/sourcefrog/conserve/commit/d09d08c93b39dd7b41613e8e1f8786a440a79f03.
+[d09d08c](https://github.com/sourcefrog/conserve/commit/d09d08c93b39dd7b41613e8e1f8786a440a79f03).
 
 Next up is to actually write blocks into a block storage directory,
 and then we can start writing these into _bands_, the next larger
@@ -76,7 +76,7 @@ In another language, the object would remain in a state where it can be called,
 but should not be.
 
 Storing blocks into a data directory is now done in
-(3bf3190)[https://github.com/sourcefrog/conserve/commit/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf].
+[3bf3190](https://github.com/sourcefrog/conserve/commit/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf).
 I was going to tell the `BlockWriter` how to store itself, but it turns out
 cleaner to have a separate
 [`BlockDir`](https://github.com/sourcefrog/conserve/blob/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf/src/block.rs#L80)
