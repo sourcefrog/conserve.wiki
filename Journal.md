@@ -38,7 +38,7 @@ has a security risk: insertions into files, moving the rest of the data along
 is rare for large files.  So Conserve uses a degenerate case of rdiff: it
 matches only data with the same strong hash, aligned on a block boundary.
 
-The start of this is implemented in 
+The start of this is implemented in
 a simple [`BlockWriter`
 class](https://github.com/sourcefrog/conserve/blob/5784c153dfc38349be0353754f6371f4bc7989e1/src/block.rs)
 that compresses and accumulates the hash of what was written to it.
@@ -47,10 +47,38 @@ data in memory, and I decided it is: writing blocks to temporary
 files will be tedious, and the size we want for good IO should
 fit in memory on typical machines.  (Let's say, 1GB or less.)
 
+In writing this I realized the description of versioning semantics
+was not so clear and consistent, so I updated that in
+https://github.com/sourcefrog/conserve/commit/d09d08c93b39dd7b41613e8e1f8786a440a79f03.
+
 Next up is to actually write blocks into a block storage directory,
 and then we can start writing these into _bands_, the next larger
 storage structure.
 
-In writing this I realized the description of versioning semantics
-was not so clear and consistent, so I updated that in
-https://github.com/sourcefrog/conserve/commit/d09d08c93b39dd7b41613e8e1f8786a440a79f03.
+One dilemma here is whether to put blocks into subdirectories, or to have one
+directory with a potentially very large number of block files.  Choosing at
+runtime makes it harder to know where to look for a particular file, and makes
+things more complicated.  On most modern filesystems there is no direct limit,
+but I would like the option to backup to flash sticks which have a limit in FAT.
+I'll use the first three hex chars, for 4096 direct child directories, each of
+which can have many files.
+
+Am [trying the Rust Clippy linter](
+https://github.com/sourcefrog/conserve/commit/e056a5d7c969bad6d0f99f1b4e53657b50c1d456), but it
+[won't work at the moment because this package provides
+both a library and binary](
+https://github.com/ligthyear/clippy-service/issues/24).
+
+Lifetime management in Rust continues to throw up thought-provoking errors, but
+in many cases they are pointing to a real imprecision in the code.
+In the case of the `BlockWriter` the object should be consumed as it finishes.
+In another language, the object would remain in a state where it can be called,
+but should not be.
+
+Storing blocks into a data directory is now done in
+(3bf3190)[https://github.com/sourcefrog/conserve/commit/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf].
+I was going to tell the `BlockWriter` how to store itself, but it turns out
+cleaner to have a separate
+[`BlockDir`](https://github.com/sourcefrog/conserve/blob/3bf31903a07fa3a2de06c98d857a45d0f4fd49bf/src/block.rs#L80)
+which knows about the directory structure and consumes the `BlockWriter`.
+Rust lifetimes, again, are awkward at first but create positive design pressure.
