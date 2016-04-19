@@ -1,14 +1,21 @@
+## Basic data block storage
+
 - [ ] Write some data to a data block:
   - [x] Give the writer the directory to write into.
   - [x] Make a function to generate the actual name given the hash, spreading
     across some subdirectories.
   - [x] Create and write the file when all the data is ready.
   - [x] Make the subdirectory if necessary?
-  - [ ] It's ok if an identical file already exists
+  - [x] It's ok if an identical file already exists
+  - [ ] Maybe look for the file before trying to create, so we don't need rust>=1.9
 
 - [ ] Read back blocks from the block data directory.
 
+## Bands
+
 * Write some files into a band.
+
+## Make a backup
 
 * Validate names are clean
 * Sort names and validate ordering
@@ -57,3 +64,11 @@
   
 * backup
   * test you can only backup into an existing archive directory
+
+## Tests
+
+- [ ] Work out how to test handling of IO errors while writing
+
+## Error handling
+
+- [ ] Make a macro like `try!` that logs when it sees an error.
