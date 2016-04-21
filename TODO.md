@@ -12,64 +12,72 @@
 
 - [ ] Read back blocks from the block data directory.
 
+## Problem reporting infrastructure
+
+- [ ] Reporter framework
+- [ ] Report problems 
+- [ ] Counters/info logs 
+  - eg, file was stored
+  - block was stored
+- [ ] Log compression ratio per block
+- [ ] Change log/error statements to this
+- [ ] Add `keep_going` option?
+  - Some errors are recoverable (or are warnings) and some are not.
+- [ ] Make a macro like `try!` that logs when it sees an error?
+
+## Index
+
+- [ ] Struct for index blocks
+- [ ] Serialize index blocks
+- [ ] Compress index blocks
+
 ## Bands
 
+- [ ] Start/finish a band; make band directory.
 - [ ] Write some files into a band.
+- [ ] Detect and cope with incomplete bands.
 
 ## Make a backup
 
 - [ ] Validate names are clean
 - [ ] Sort names and validate ordering
 - [ ] Add tests for unicode names
-
-- [ ] more validation (what?)
-
-- [ ] compress index blocks
-
-- [ ] Log compression ratio per block
-
-- [ ] Detect and cope with incomplete bands
-
-- [ ] Write multiple top-level bands so that you can make more than one backup to an archive
-
-- [ ] list bands
-- [ ] list files in a band, or in a version
-
-- [ ] Use structured problem reporting rather than fatal glog (in all cases)
 - [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
-- [ ] Give a warning status if we kept going past problems
-- [ ] Add -k option to keep going after problems
-
-- [ ] Maybe put indexes in a separate directory for easier listing?
-
-- [ ] Test handling of various broken archives - perhaps needs some scripts or infrastructure to construct them
- - [ ] bzip decompression failure
- - [ ] missing lower layers
-
-- [ ] Write to temporary file and move into place?
-  Actually needed, or is it better to just say that readers ought to cope
-  with truncated files, which are likely to happen anyhow.
-
 - [ ] Auto-resume incomplete bands
 
-- [ ] Migrate from Cram to native Rust tests
-
-- [ ] fsck
-  - [ ] check ordering
-  - [ ] no unexpected files
-  - [ ] hash of data files is as expected
+## Restore
 
 - [ ] restore
-  - [ ] can simply restore
-  - [ ] cannot overwrite existing directory (unless forced?)
-  
-- [ ] backup
-  - [ ] test you can only backup into an existing archive directory
+- [ ] cannot overwrite existing directory (unless forced?)
 
-## Tests
+## Higher-tier bands
 
-- [ ] Work out how to test handling of IO errors while writing
+- [ ] Write multiple top-level bands so that you can make more than one backup to an archive.
 
-## Error handling
+## CLI
 
-- [ ] Make a macro like `try!` that logs when it sees an error.
+- [ ] Set return code based on problems reported
+- [x] Init
+- [ ] Backup
+- [ ] Restore
+- [ ] Inspection cli
+  - [ ] List bands
+  - [ ] List files in a band, or in a version
+
+## Robustness
+
+- [ ] Test handling of various broken archives - perhaps needs some scripts or infrastructure to construct them
+ - [ ] decompression failure
+ - [ ] missing block
+ - [ ] bad block
+ - [ ] missing index file
+
+## Testing
+
+- [ ] Migrate from Cram to native Rust tests
+- [ ] Simulate IO errors to test
+
+## Validate
+
+- [ ] no unexpected files
+- [ ] hash of data files is as expected
