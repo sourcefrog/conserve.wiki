@@ -7,8 +7,8 @@
   - [x] Create and write the file when all the data is ready.
   - [x] Make the subdirectory if necessary?
   - [x] It's ok if an identical file already exists
-  - [ ] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html) `persist` rather than doing it ourselves.
-  - [ ] Maybe look for the file before trying to create, so we don't need rust>=1.9
+  - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html) `persist` rather than doing it ourselves.
+  - [ ] If a block data file already exists, don't bother writing it, even to a temp file.
 
 - [ ] Read back blocks from the block data directory.
 
