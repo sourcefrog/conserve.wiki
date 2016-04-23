@@ -20,7 +20,7 @@
   - eg, file was stored
   - block was stored
 - [ ] Log compression ratio per block
-- [ ] Change log/error statements to this
+- [ ] Change log/error statements to use `report`
 - [ ] Add `keep_going` option?
   - Some errors are recoverable (or are warnings) and some are not.
 - [ ] Make a macro like `try!` that logs when it sees an error?
@@ -74,6 +74,7 @@
 
 ## Testing
 
+- [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
 - [ ] Migrate from Cram to native Rust tests
 - [ ] Simulate IO errors to test
 
@@ -81,3 +82,6 @@
 
 - [ ] no unexpected files
 - [ ] hash of data files is as expected
+
+## Code cleanup
+- [ ] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
