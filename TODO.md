@@ -9,19 +9,21 @@
   - [x] It's ok if an identical file already exists
   - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html)
     `persist` rather than doing it ourselves.
-  - [ ] If a block data file already exists, don't bother writing it, even to a temp file.
-    Avoid even compressing it.  Requires holding it in memory uncompressed until we
-    decide to store it.
+  - [x] If a block data file already exists, don't bother writing it, even to a temp file.
+  - [ ] Hash the data first, and if it's present, succeed without bothering
+    to compress it.
+    This requires holding it in memory uncompressed until we decide to store it.
 
-- [ ] Read back blocks from the block data directory.
+- [x] Read back blocks from the block data directory.
+  - [ ] Validate hash when reading back.
 
 ## Problem reporting infrastructure
 
 - [ ] Reporter framework
 - [ ] Report problems
-- [ ] Counters/info logs 
+- [x] Counters/info logs
   - eg, file was stored
-  - block was stored
+  - [x] block was stored
 - [ ] Log compression ratio per block
 - [ ] Change log/error statements to use `report`
 - [ ] Add `keep_going` option?
@@ -89,3 +91,6 @@
 ## Code cleanup
 - [ ] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 
+## Locking
+- [ ] client-side lock to prevent concurrent updates to the same store?
+- [ ] lock file in the archive, maybe in the band header?
