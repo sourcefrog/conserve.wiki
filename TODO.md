@@ -7,15 +7,18 @@
   - [x] Create and write the file when all the data is ready.
   - [x] Make the subdirectory if necessary?
   - [x] It's ok if an identical file already exists
-  - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html) `persist` rather than doing it ourselves.
+  - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html)
+    `persist` rather than doing it ourselves.
   - [ ] If a block data file already exists, don't bother writing it, even to a temp file.
+    Avoid even compressing it.  Requires holding it in memory uncompressed until we
+    decide to store it.
 
 - [ ] Read back blocks from the block data directory.
 
 ## Problem reporting infrastructure
 
 - [ ] Reporter framework
-- [ ] Report problems 
+- [ ] Report problems
 - [ ] Counters/info logs 
   - eg, file was stored
   - block was stored
@@ -85,3 +88,4 @@
 
 ## Code cleanup
 - [ ] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
+
