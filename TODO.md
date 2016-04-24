@@ -19,7 +19,9 @@
 - [x] Counters/info logs
   - eg, file was stored
   - [x] block was stored
-- [ ] Log compression ratio per block
+- [ ] Count compressed bytes written
+- [ ] Count uncompressed bytes written
+- [ ] Count compressed and uncompressed bytes read
 
 ## Problem reporting infrastructure
 
@@ -34,7 +36,8 @@
 
 ## Index
 
-- [ ] Name comparison function
+- [x] Check names are valid
+- [x] Name comparison function
 - [ ] Sort names and validate ordering
 - [ ] Struct for index blocks
 - [ ] Serialize index blocks
