@@ -1,6 +1,6 @@
 ## Basic data block storage
 
-- [ ] Write some data to a data block:
+- [x] Write some data to a data block:
   - [x] Give the writer the directory to write into.
   - [x] Make a function to generate the actual name given the hash, spreading
     across some subdirectories.
@@ -14,14 +14,19 @@
 - [x] Read back blocks from the block data directory.
   - [x] Validate hash when reading back.
 
-## Problem reporting infrastructure
+## Counters
 
-- [ ] Reporter framework
-- [ ] Report problems
 - [x] Counters/info logs
   - eg, file was stored
   - [x] block was stored
 - [ ] Log compression ratio per block
+
+## Problem reporting infrastructure
+
+- [x] Do we need to log typical low-level errors, or are the rust errors enough?
+      No, they don't include the filename (understandable for performance)
+      so aren't helpful enough.
+- [ ] Report problems
 - [ ] Change log/error statements to use `report`
 - [ ] Add `keep_going` option?
   - Some errors are recoverable (or are warnings) and some are not.
@@ -29,6 +34,8 @@
 
 ## Index
 
+- [ ] Name comparison function
+- [ ] Sort names and validate ordering
 - [ ] Struct for index blocks
 - [ ] Serialize index blocks
 - [ ] Compress index blocks
@@ -42,7 +49,6 @@
 ## Make a backup
 
 - [ ] Validate names are clean
-- [ ] Sort names and validate ordering
 - [ ] Add tests for unicode names
 - [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
 - [ ] Auto-resume incomplete bands
