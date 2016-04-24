@@ -10,12 +10,9 @@
   - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html)
     `persist` rather than doing it ourselves.
   - [x] If a block data file already exists, don't bother writing it, even to a temp file.
-  - [ ] Hash the data first, and if it's present, succeed without bothering
-    to compress it.
-    This requires holding it in memory uncompressed until we decide to store it.
 
 - [x] Read back blocks from the block data directory.
-  - [ ] Validate hash when reading back.
+  - [x] Validate hash when reading back.
 
 ## Problem reporting infrastructure
 
@@ -82,6 +79,9 @@
 - [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
 - [ ] Migrate from Cram to native Rust tests
 - [ ] Simulate IO errors to test
+- [ ] Detection of corrupt block:
+  - [ ] Wrong hash
+  - [ ] Decompression fails
 
 ## Validate
 
@@ -94,3 +94,8 @@
 ## Locking
 - [ ] client-side lock to prevent concurrent updates to the same store?
 - [ ] lock file in the archive, maybe in the band header?
+
+## Performance
+  - [ ] Hash the data first, and if it's present, succeed without bothering
+    to compress it. This requires holding it in memory uncompressed until we
+    decide to store it.
