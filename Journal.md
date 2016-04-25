@@ -18,6 +18,24 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2014-04-24
+
+Another fun weekend of development: I added [comparison and sorting of archive internal paths](https://github.com/sourcefrog/conserve/blob/f5342ca76e0fd17ecf21970a4a9f78cd2c8bc598/src/apath.rs).  That feels very elegant in Rust.
+
+There are also now [counters](https://github.com/sourcefrog/conserve/blob/4f3c6d43a435e9eedfac16a13f88704b324d6e77/src/report.rs) of IO, errors, compression, etc.  This brings explicit lifetimes back in to the picture, because [the `BlockDir` holds a reference to a `SyncReport` constructed by the caller](https://github.com/sourcefrog/conserve/blob/45f37fabe744992e5035136eccf0d464a776bb8d/src/block.rs#L96).  I really dislike how this necessitates every function declared in the `impl` to have `&'a` noise, even if it does nothing with `'a`.  But really my unhappiness comes from not knowing whether this is idiomatic Rust or whether there's some simpler way to write it.
+
+**Idea:** Alternatively, just pass a `&mut report` in to every function that will uses it.  Avoids marking lifetime.
+
+I made a [`SyncReport`](https://github.com/sourcefrog/conserve/blob/45f37fabe744992e5035136eccf0d464a776bb8d/src/report.rs#L46) that implicitly locks around each update. It's nice that's possible and it seems like good layering but at the moment with no threads in the picture it seems expensive.  Another option here would be a trait that hides from the receiver whether the `Report` synchronizes or not. 
+
+I realized also that the approach of combining small files into blocks is cause a slight complication to writing the index: we don't know the hash in which the file is stored, immediately when it is stored.  We need a pipeline of some number of files that all go into blocks, and then later make their addresses available.
+
+**Next:** 
+
+ * refactor counters
+ * start adding an index
+ * maybe a `conserve cat-block` command?
+
 ## 2014-04-16
 
 The contents of backed-up files are stored in compressed, hash-addressed
