@@ -38,6 +38,7 @@
 
 - [x] Check names are valid
 - [x] Name comparison function
+- [ ] Unify examples for validity and ordering tests
 - [ ] Sort names and validate ordering
 - [ ] Struct for index blocks
 - [ ] Serialize index blocks
@@ -98,7 +99,7 @@
 - [ ] hash of data files is as expected
 
 ## Code cleanup
-- [ ] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
+- [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 
 ## Locking
 - [ ] client-side lock to prevent concurrent updates to the same store?
