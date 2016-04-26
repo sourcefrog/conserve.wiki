@@ -26,6 +26,8 @@ it can be updated even through a non-mutable reference, whereas the simple Repor
 reference.  The trait can't abstract across them.  Java and maybe C++ would gloss over that
 by not having such strict concepts of mutability.
 
+Passing a `&mut report` in to the methods does work and seems cleaner, though.
+
 ## 2014-04-24
 
 Another fun weekend of development: I added [comparison and sorting of archive internal paths](https://github.com/sourcefrog/conserve/blob/f5342ca76e0fd17ecf21970a4a9f78cd2c8bc598/src/apath.rs).  That feels very elegant in Rust.
