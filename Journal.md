@@ -18,6 +18,14 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2014-04-26
+
+I tried having a common `Report` trait abstracting whether the report is self-synchronizing or not.  
+However it doesn't work for an interesting reason: the whole thing about the `SyncReport` is that 
+it can be updated even through a non-mutable reference, whereas the simple Report needs a mutable
+reference.  The trait can't abstract across them.  Java and maybe C++ would gloss over that
+by not having such strict concepts of mutability.
+
 ## 2014-04-24
 
 Another fun weekend of development: I added [comparison and sorting of archive internal paths](https://github.com/sourcefrog/conserve/blob/f5342ca76e0fd17ecf21970a4a9f78cd2c8bc598/src/apath.rs).  That feels very elegant in Rust.
