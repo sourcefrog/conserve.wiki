@@ -104,9 +104,16 @@
 - [ ] lock file in the archive, maybe in the band header?
 
 ## Performance
-  - [ ] Hash the data first, and if it's present, succeed without bothering
-    to compress it. This requires holding it in memory uncompressed until we
-    decide to store it.
+- [ ] Hash the data first, and if it's present, succeed without bothering
+  to compress it. This requires holding it in memory uncompressed until we
+  decide to store it.
+- [ ] For remote or slow storage, keep a local cache of which blocks are present?
+
+## Security
+- [ ] Salt the hashes to avoid DoS collision attacks?
+  - [ ] Store the salt in the base tier?
+- [ ] Asymmetric encryption?
+- [ ] Signing?
 
 ## Higher-tier bands
 
