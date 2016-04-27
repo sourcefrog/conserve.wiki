@@ -115,3 +115,22 @@ And not perfect at incremental operation:
 Does have the interesting feature of recording inaccessible files in the backup and _why_ they were inaccessible: permission denied, etc.
 
 TODO: More study
+
+
+## Camlistore
+
+Camlistore (https://camlistore.org/doc/overview):
+
+Differences:
+
+Conserve is focussed only on storing filesystem trees, whereas Camlistore can store file trees and also unstructured data such as photos.  Camlistore can extract data from social networks.  You can look at Conserve as being less ambitious, or more focussed.
+
+Camlistore indexes the contents of what it stores and can search them and Conserve probably would not.
+
+Both want to offer a fuse and web interface to look at the archive.
+
+Similarities:
+
+ * Storage, once written, is physically read-only until deleted. 
+
+ * Targets cloud storage, assuming only GET, PUT, and LIST operations.
