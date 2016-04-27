@@ -113,3 +113,9 @@
 - [ ] Write multiple top-level bands so that you can make more than one backup
   to an archive.
 - [ ] Mark files as deleted if removed since previous tier.
+
+## Cloud storage
+- [ ] VFS abstraction
+  - Make this a separate Rust package?
+- [ ] `conserve replicate` to copy bands from an archive without changing the content?
+  - Like an ordering-aware `gsutil rsync` or `rsync`
