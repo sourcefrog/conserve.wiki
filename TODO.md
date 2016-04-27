@@ -38,9 +38,11 @@
 
 - [x] Check names are valid
 - [x] Name comparison function
-- [ ] Unify examples for validity and ordering tests
+- [x] Unify examples for validity and ordering tests
+- [x] Struct for index blocks
+- [ ] List of index entries
+  - [ ] Assert additions are ordered correctly
 - [ ] Sort names and validate ordering
-- [ ] Struct for index blocks
 - [ ] Serialize index blocks
 - [ ] Compress index blocks
 
@@ -61,10 +63,6 @@
 
 - [ ] restore
 - [ ] cannot overwrite existing directory (unless forced?)
-
-## Higher-tier bands
-
-- [ ] Write multiple top-level bands so that you can make more than one backup to an archive.
 
 ## CLI
 
@@ -109,3 +107,9 @@
   - [ ] Hash the data first, and if it's present, succeed without bothering
     to compress it. This requires holding it in memory uncompressed until we
     decide to store it.
+
+## Higher-tier bands
+
+- [ ] Write multiple top-level bands so that you can make more than one backup
+  to an archive.
+- [ ] Mark files as deleted if removed since previous tier.
