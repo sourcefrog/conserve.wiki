@@ -45,6 +45,7 @@
 - [ ] Sort names and validate ordering
 - [ ] Serialize index blocks
 - [ ] Compress index blocks
+- [ ] Store total file size
 
 ## Bands
 
@@ -98,6 +99,8 @@
 
 ## Code cleanup
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
+- [ ] avoid `Band` holding a reference back to the `Archive`
+- [ ] make `apath` a type rather than methods on a string
 
 ## Locking
 - [ ] client-side lock to prevent concurrent updates to the same store?
@@ -126,3 +129,6 @@
   - Make this a separate Rust package?
 - [ ] `conserve replicate` to copy bands from an archive without changing the content?
   - Like an ordering-aware `gsutil rsync` or `rsync`
+
+## Questionable features
+- [ ] Store inode numbers and attempt to restore hard links
