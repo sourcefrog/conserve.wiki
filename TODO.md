@@ -19,9 +19,10 @@
 - [x] Counters/info logs
   - eg, file was stored
   - [x] block was stored
-- [ ] Count compressed bytes written
-- [ ] Count uncompressed bytes written
+- [x] Count compressed bytes written
+- [x] Count uncompressed bytes written
 - [ ] Count compressed and uncompressed bytes read
+- [ ] Show counters at completion of the command
 
 ## Problem reporting infrastructure
 
@@ -91,6 +92,7 @@
 - [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
 - [ ] Migrate from Cram to native Rust tests
   - Is there a Cram-like thing in Rust? Should I write one?
+  - https://www.reddit.com/r/rust/comments/3e6zpq/anyone_doing_functional_tests_for_cli_apps_in_rust/
 - [ ] Simulate IO errors to test
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
