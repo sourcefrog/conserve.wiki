@@ -40,10 +40,13 @@
 - [x] Name comparison function
 - [x] Unify examples for validity and ordering tests
 - [x] Struct for index blocks
-- [ ] List of index entries
-  - [ ] Assert additions are ordered correctly
+- [ ] Write across multiple files, keeping track of the last name
+      written
+- [x] Write index to a file
+- [x] List of index entries
+  - [x] Assert additions are ordered correctly
 - [ ] Sort names and validate ordering
-- [ ] Serialize index blocks
+- [x] Serialize index blocks
 - [ ] Compress index blocks
 - [ ] Store total file size
 
@@ -87,6 +90,7 @@
 
 - [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
 - [ ] Migrate from Cram to native Rust tests
+  - Is there a Cram-like thing in Rust? Should I write one?
 - [ ] Simulate IO errors to test
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
@@ -101,6 +105,14 @@
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [ ] avoid `Band` holding a reference back to the `Archive`
 - [ ] make `apath` a type rather than methods on a string
+
+## Resume interrupted backup
+- [ ] Detect there's an interrupted band
+- [ ] Look at what index blocks are already present
+- [ ] Find the last stored name from the last stored index block
+- [ ] Maybe check all the data blocks from the last index block
+      are actually stored
+- [ ] Resume from that filename
 
 ## Locking
 - [ ] client-side lock to prevent concurrent updates to the same store?
