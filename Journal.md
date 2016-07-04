@@ -18,6 +18,30 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+
+## 2016-07-04
+
+Happy birthday, America!
+
+Lots of recent progress: all small, but moving.
+
+I changed `Band` from holding a reference to the containing `Archive` to just
+knowing its own path.  It avoids explicit lifetimes and perhaps is a cleaner
+layering anyhow.
+
+Now have index hunks.  Getting close to being able to actually make a backup.
+Now to create a band, add some files both to the data blocks and to the index.
+
+I moved the blackbox tests [away from relying on Python Cram](https://github.com/sourcefrog/conserve/commit/ff4cd150dddc3f0f41b3b490324ffafddf1d06db)
+to just [running `conserve` as a subprocess from Rust](https://github.com/sourcefrog/conserve/blob/5c3227d8dcaf77d55810e7c90f21c7d6648f0bfd/tests/blackbox.rs).
+Seems fine.
+
+Also now have Conserve [storing the data for files](
+  https://github.com/sourcefrog/conserve/commit/7f08bdc32e68c24d2315cce02daf7b1498e841d1)
+though not yet adding them to the index or anything else that would let them
+actually be retrieved.
+
+
 ## 2016-04-26
 
 I tried having a common `Report` trait abstracting whether the report is self-synchronizing or not.  
