@@ -41,7 +41,7 @@
 - [x] Name comparison function
 - [x] Unify examples for validity and ordering tests
 - [x] Struct for index blocks
-- [ ] Write across multiple files, keeping track of the last name
+- [x] Write across multiple files, keeping track of the last name
       written
 - [x] Write index to a file
 - [x] List of index entries
@@ -53,12 +53,15 @@
 
 ## Bands
 
-- [ ] Start/finish a band; make band directory.
+- [x] Start/finish a band; make band directory.
 - [ ] Write some files into a band.
 - [ ] Detect and cope with incomplete bands.
 
 ## Make a backup
 
+- [x] Store file body as data blocks
+- [ ] Walk files or directories in the right order
+- [ ] Store hash, size, other metadata into the index
 - [ ] Validate names are clean
 - [ ] Add tests for unicode names
 - [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
@@ -90,7 +93,7 @@
 ## Testing
 
 - [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
-- [ ] Migrate from Cram to native Rust tests
+- [x] Migrate from Cram to native Rust tests
   - Is there a Cram-like thing in Rust? Should I write one?
   - https://www.reddit.com/r/rust/comments/3e6zpq/anyone_doing_functional_tests_for_cli_apps_in_rust/
 - [ ] Simulate IO errors to test
@@ -106,7 +109,7 @@
 ## Code cleanup
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [ ] avoid `Band` holding a reference back to the `Archive`
-- [ ] make `apath` a type rather than methods on a string
+- [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
 - [ ] Detect there's an interrupted band
@@ -125,6 +128,7 @@
   to compress it. This requires holding it in memory uncompressed until we
   decide to store it.
 - [ ] For remote or slow storage, keep a local cache of which blocks are present?
+- [ ] Don't load whole data files into memory.
 
 ## Security
 - [ ] Salt the hashes to avoid DoS collision attacks?
