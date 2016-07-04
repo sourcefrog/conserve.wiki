@@ -18,17 +18,17 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
-## 2014-04-26
+## 2016-04-26
 
 I tried having a common `Report` trait abstracting whether the report is self-synchronizing or not.  
-However it doesn't work for an interesting reason: the whole thing about the `SyncReport` is that 
+However it doesn't work for an interesting reason: the whole thing about the `SyncReport` is that
 it can be updated even through a non-mutable reference, whereas the simple Report needs a mutable
 reference.  The trait can't abstract across them.  Java and maybe C++ would gloss over that
 by not having such strict concepts of mutability.
 
 Passing a `&mut report` in to the methods does work and seems cleaner, though.
 
-## 2014-04-24
+## 2016-04-24
 
 Another fun weekend of development: I added [comparison and sorting of archive internal paths](https://github.com/sourcefrog/conserve/blob/f5342ca76e0fd17ecf21970a4a9f78cd2c8bc598/src/apath.rs).  That feels very elegant in Rust.
 
@@ -36,17 +36,17 @@ There are also now [counters](https://github.com/sourcefrog/conserve/blob/4f3c6d
 
 **Idea:** Alternatively, just pass a `&mut report` in to every function that will uses it.  Avoids marking lifetime.
 
-I made a [`SyncReport`](https://github.com/sourcefrog/conserve/blob/45f37fabe744992e5035136eccf0d464a776bb8d/src/report.rs#L46) that implicitly locks around each update. It's nice that's possible and it seems like good layering but at the moment with no threads in the picture it seems expensive.  Another option here would be a trait that hides from the receiver whether the `Report` synchronizes or not. 
+I made a [`SyncReport`](https://github.com/sourcefrog/conserve/blob/45f37fabe744992e5035136eccf0d464a776bb8d/src/report.rs#L46) that implicitly locks around each update. It's nice that's possible and it seems like good layering but at the moment with no threads in the picture it seems expensive.  Another option here would be a trait that hides from the receiver whether the `Report` synchronizes or not.
 
 I realized also that the approach of combining small files into blocks is cause a slight complication to writing the index: we don't know the hash in which the file is stored, immediately when it is stored.  We need a pipeline of some number of files that all go into blocks, and then later make their addresses available.
 
-**Next:** 
+**Next:**
 
  * refactor counters
  * start adding an index
  * maybe a `conserve cat-block` command?
 
-## 2014-04-16
+## 2016-04-16
 
 The contents of backed-up files are stored in compressed, hash-addressed
 block files.  
