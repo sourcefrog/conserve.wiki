@@ -21,7 +21,7 @@ enhance the reflective process.
 
 ## 2016-07-04
 
-Happy birthday, America!
+Happy birthday, America! 🇺🇸🎆
 
 Lots of recent progress: all small, but moving.
 
@@ -41,10 +41,19 @@ Also now have Conserve [storing the data for files](
 though not yet adding them to the index or anything else that would let them
 actually be retrieved.
 
+The `backup.rs` code is [now storing]
+(https://github.com/sourcefrog/conserve/blob/054e999b25763029a3c856dfe3eee47a126cbcdf/src/backup.rs)
+very approximately what I need, in roughly the right format.  Needs some
+clean up to cope with storing multiple files the right way.
+
+Maybe the command should be restricted to `conserve backup ARCHIVE SOURCE`, and
+if you want to select things inside that source that can be done with
+exclusions. That will make it simpler to get the right ordering.
+
 
 ## 2016-04-26
 
-I tried having a common `Report` trait abstracting whether the report is self-synchronizing or not.  
+I tried having a common `Report` trait abstracting whether the report is self-synchronizing or not.
 However it doesn't work for an interesting reason: the whole thing about the `SyncReport` is that
 it can be updated even through a non-mutable reference, whereas the simple Report needs a mutable
 reference.  The trait can't abstract across them.  Java and maybe C++ would gloss over that
@@ -73,7 +82,7 @@ I realized also that the approach of combining small files into blocks is cause 
 ## 2016-04-16
 
 The contents of backed-up files are stored in compressed, hash-addressed
-block files.  
+block files.
 (See: [doc/format.md](
 https://github.com/sourcefrog/conserve/blob/master/doc/format.md).)
 
