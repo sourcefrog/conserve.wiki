@@ -22,7 +22,8 @@
 - [x] Count compressed bytes written
 - [x] Count uncompressed bytes written
 - [ ] Count compressed and uncompressed bytes read
-- [ ] Show counters at completion of the command
+- [x] Show counters at completion of the command
+- [ ] Prettier text representation of statistics
 
 ## Problem reporting infrastructure
 
@@ -60,12 +61,12 @@
 ## Make a backup
 
 - [x] Store file body as data blocks
+- [ ] `conserve list-sources` to just show what would be included, in order.
 - [ ] Walk files or directories in the right order
 - [ ] Store hash, size, other metadata into the index
-- [ ] Validate names are clean
+- [x] Validate names are clean
 - [ ] Add tests for unicode names
 - [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
-- [ ] Auto-resume incomplete bands
 
 ## Restore
 
@@ -74,9 +75,9 @@
 
 ## CLI
 
-- [ ] Set return code based on problems reported
-- [x] Init
-- [ ] Backup
+- [x] Set return code based on problems reported
+- [x] `conserve init`
+- [x] `conserve backup`
 - [ ] Restore
 - [ ] Inspection cli
   - [ ] List bands
@@ -104,6 +105,7 @@
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
   - [ ] Decompression fails
+- [ ] Helper to compare texts and show diff
 
 ## Validate
 
@@ -116,6 +118,7 @@
 - [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
+
 - [ ] Detect there's an interrupted band
 - [ ] Look at what index blocks are already present
 - [ ] Find the last stored name from the last stored index block

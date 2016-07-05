@@ -19,6 +19,26 @@ I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
 
+## 2016-07-05
+
+(In Philz Redwood City.)
+
+Decided backing up multiple directories into a single archive is complicated
+and probably not that useful: the pint is to backup a single tree.  Am pulling
+that out.
+
+Did a little update to the man page: is that still the most useful place to
+store info? Probably not these days. Probably either html or just built-in
+help is better.
+
+`BandId` is now comparable, and archives can now hold more than one band,
+which makes them much more useful.  `BandId::next_sibling` makes them nicely
+arithmetic.
+
+I tried refactoring `Archive::list_bands` into an iterator, but it makes it
+more complicated for no clear benefit, so abandoned this.
+
+
 ## 2016-07-04
 
 Happy birthday, America! 🇺🇸🎆
