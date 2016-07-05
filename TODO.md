@@ -48,7 +48,7 @@
   - [x] Assert additions are ordered correctly
 - [ ] Sort names and validate ordering
 - [x] Serialize index blocks
-- [ ] Compress index blocks
+- [x] Compress index hunks
 - [ ] Store total file size
 
 ## Bands
@@ -81,6 +81,10 @@
 - [ ] Inspection cli
   - [ ] List bands
   - [ ] List files in a band, or in a version
+
+## Split across blocks
+- [ ] Store block hash, start, length
+- [ ] Insert block-splitting layer
 
 ## Robustness
 
