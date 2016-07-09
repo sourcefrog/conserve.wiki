@@ -63,12 +63,13 @@
 ## Make a backup
 
 - [x] Store file body as data blocks
-- [ ] `conserve list-sources` to just show what would be included, in order.
 - [ ] Walk files or directories in the right order
+- [ ] Make apaths start with / so we can represent the source root?
 - [ ] Store hash, size, other metadata into the index
 - [x] Validate names are clean
 - [ ] Add tests for unicode names
 - [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
+- [x] `conserve list-sources` to just show what would be included, in order.
 
 ## Restore
 
@@ -116,7 +117,7 @@
 
 ## Code cleanup
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
-- [ ] avoid `Band` holding a reference back to the `Archive`
+- [x] avoid `Band` holding a reference back to the `Archive`
 - [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
@@ -140,7 +141,7 @@
 - [ ] Don't load whole data files into memory.
 
 ## Security
-- [ ] Salt the hashes to avoid DoS collision attacks?
+- [ ] Salt the hashes to avoid DoS collision attacks, and to enable encryption
   - [ ] Store the salt in the base tier?
 - [ ] Asymmetric encryption?
 - [ ] Signing?
