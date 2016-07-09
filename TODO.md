@@ -50,7 +50,9 @@
 - [ ] Sort names and validate ordering
 - [x] Serialize index blocks
 - [x] Compress index hunks
-- [ ] Store total file size
+- [ ] Error if there are already any index blocks present,
+      until we're capable of cleanly resuming.
+- [ ] Store total file size in the entry
 
 ## Bands
 
