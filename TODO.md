@@ -1,3 +1,18 @@
+## CLI and overall user stories
+
+- [x] `conserve init`
+- [x] `conserve backup`
+- [ ] `conserve restore`
+- [ ] `conserve compare`
+- [ ] `conserve help`
+  - [ ] Maybe remove the manpage (at least as a primary source) and just have help?
+- [ ] `conserve list-bands`
+- [ ] `conserve list-sources`
+- [x] `conserve list-sources` to just show what would be included, in order.
+
+## CLI infrastructure
+- [x] Set return code based on problems reported
+
 ## Basic data block storage
 
 - [x] Write some data to a data block:
@@ -23,6 +38,7 @@
 - [x] Count uncompressed bytes written
 - [ ] Count compressed and uncompressed bytes read
 - [x] Show counters at completion of the command
+- [ ] Reject unknown counter names?
 - [ ] Prettier text representation of statistics
 
 ## Problem reporting infrastructure
@@ -47,47 +63,40 @@
 - [x] Write index to a file
 - [x] List of index entries
   - [x] Assert additions are ordered correctly
-- [ ] Sort names and validate ordering
+- [x] Sort names and validate ordering
 - [x] Serialize index blocks
 - [x] Compress index hunks
 - [ ] Error if there are already any index blocks present,
       until we're capable of cleanly resuming.
-- [ ] Store total file size in the entry
 
 ## Bands
 
 - [x] Start/finish a band; make band directory.
-- [ ] Write some files into a band.
+- [x] Write some files into a band.
 - [ ] Detect and cope with incomplete bands.
 
 ## Make a backup
 
 - [x] Store file body as data blocks
-- [ ] Walk files or directories in the right order
-- [ ] Make apaths start with / so we can represent the source root?
-- [ ] Store hash, size, other metadata into the index
+- [x] Walk files or directories in the right order
+- [x] Make apaths start with / so we can represent the source root?
+- [ ] Store more metadata:
+  - [ ] Whole-file hash
+  - [ ] mtime
+  - [ ] permissions/owner/group
 - [x] Validate names are clean
 - [ ] Add tests for unicode names
-- [ ] Backup and restore directories, symlinks, etc (maybe also fifos, devices)
-- [x] `conserve list-sources` to just show what would be included, in order.
+- [ ] Store directory entries
+- [ ] Store symlinks
 
 ## Restore
 
 - [ ] restore
 - [ ] cannot overwrite existing directory (unless forced?)
 
-## CLI
-
-- [x] Set return code based on problems reported
-- [x] `conserve init`
-- [x] `conserve backup`
-- [ ] Restore
-- [ ] Inspection cli
-  - [ ] List bands
-  - [ ] List files in a band, or in a version
-
 ## Split across blocks
-- [ ] Store block hash, start, length
+
+- [ ] Store block hash, start, length, as distinct from the file's own hash
 - [ ] Insert block-splitting layer
 
 ## Robustness
@@ -97,6 +106,7 @@
  - [ ] missing block
  - [ ] bad block
  - [ ] missing index file
+- [ ] File is removed during reading of index
 
 ## Testing
 
@@ -104,7 +114,7 @@
 - [x] Migrate from Cram to native Rust tests
   - Is there a Cram-like thing in Rust? Should I write one?
   - https://www.reddit.com/r/rust/comments/3e6zpq/anyone_doing_functional_tests_for_cli_apps_in_rust/
-- [ ] Simulate IO errors to test
+- [ ] Filesystem wrapper to allow injecting faults
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
   - [ ] Decompression fails
@@ -148,8 +158,10 @@
 
 ## Higher-tier bands
 
-- [ ] Write multiple top-level bands so that you can make more than one backup
-  to an archive.
+- [x] Write multiple top-level bands so that you can make more than one backup to an archive.
+- [ ] Higher-tier bands
+- [ ] Only store blocks not in the parent directory
+- [ ] Don't store index entries that are unchanged vs the parent
 - [ ] Mark files as deleted if removed since previous tier.
 
 ## Cloud storage
@@ -160,3 +172,4 @@
 
 ## Questionable features
 - [ ] Store inode numbers and attempt to restore hard links
+- [ ] Store file types other than file/dir/symlink
