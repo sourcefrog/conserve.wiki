@@ -18,7 +18,6 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
-
 ## 2016-07-05
 
 (In Philz Redwood City.)
