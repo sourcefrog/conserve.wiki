@@ -2,13 +2,12 @@
 
 - [x] `conserve init`
 - [x] `conserve backup`
+- [x] `conserve list-sources` to just show what would be included, in order.
 - [ ] `conserve restore`
 - [ ] `conserve compare`
 - [ ] `conserve help`
   - [ ] Maybe remove the manpage (at least as a primary source) and just have help?
 - [ ] `conserve list-bands`
-- [ ] `conserve list-sources`
-- [x] `conserve list-sources` to just show what would be included, in order.
 
 ## CLI infrastructure
 - [x] Set return code based on problems reported
@@ -88,6 +87,7 @@
 - [ ] Add tests for unicode names
 - [ ] Store directory entries
 - [ ] Store symlinks
+- [ ] Exclusions
 
 ## Restore
 
