@@ -2,9 +2,10 @@
 
 - [x] `conserve init`
 - [x] `conserve backup`
-- [x] `conserve list-sources` to just show what would be included, in order.
-- [ ] `conserve restore`
-- [ ] `conserve compare`
+- [x] `conserve list-sources` -- just show what would be included, in order.
+- [ ] `conserve restore ARCHIVE DEST`
+- [ ] `conserve validate ARCHIVE` -- check internal consistency
+- [ ] `conserve compare ARCHIVE SOURCE` -- see if there are any differences
 - [ ] `conserve help`
   - [ ] Maybe remove the manpage (at least as a primary source) and just have help?
 - [ ] `conserve list-bands`
