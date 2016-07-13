@@ -5,10 +5,12 @@
 - [x] `conserve list-sources` -- just show what would be included, in order.
 - [ ] `conserve restore ARCHIVE DEST`
 - [ ] `conserve validate ARCHIVE` -- check internal consistency
-- [ ] `conserve compare ARCHIVE SOURCE` -- see if there are any differences
+- [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
 - [ ] `conserve help`
-  - [ ] Maybe remove the manpage (at least as a primary source) and just have help?
+  - [x] Maybe remove the manpage (at least as a primary source) and just have help?
 - [ ] `conserve list-bands`
+- [ ] `conserve list-files`
+- [ ] `conserve purge`
 
 ## CLI infrastructure
 - [x] Set return code based on problems reported
@@ -38,6 +40,7 @@
 - [x] Count uncompressed bytes written
 - [ ] Count compressed and uncompressed bytes read
 - [x] Show counters at completion of the command
+- [x] Add list of known counters
 - [ ] Reject unknown counter names?
 - [ ] Prettier text representation of statistics
 
