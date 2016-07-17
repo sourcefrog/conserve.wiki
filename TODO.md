@@ -1,19 +1,20 @@
 ## CLI and overall user stories
 
-- [x] `conserve init`
-- [x] `conserve backup`
-- [x] `conserve list-sources` -- just show what would be included, in order.
-- [ ] `conserve restore ARCHIVE DEST`
-- [ ] `conserve validate ARCHIVE` -- check internal consistency
-- [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
-- [ ] `conserve help`
-  - [x] Maybe remove the manpage (at least as a primary source) and just have help?
-- [ ] `conserve list-bands`
-- [ ] `conserve list-files`
-- [ ] `conserve purge`
+  - [x] `conserve init`
+  - [x] `conserve backup`
+  - [x] `conserve list-sources` -- just show what would be included, in order.
+  - [x] `conserve list-bands`
+  - [ ] `conserve ls` -- show contents of archive
+  - [ ] `conserve restore ARCHIVE DEST`
+  - [ ] `conserve validate ARCHIVE` -- check internal consistency
+  - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
+  - [ ] `conserve help`
+    - [x] Maybe remove the manpage (at least as a primary source) and just have help?
+  - [ ] `conserve purge`
 
 ## CLI infrastructure
-- [x] Set return code based on problems reported
+
+  - [x] Set return code based on problems reported
 
 ## Basic data block storage
 
@@ -43,6 +44,9 @@
 - [x] Add list of known counters
 - [ ] Reject unknown counter names?
 - [ ] Prettier text representation of statistics
+- [ ] Timing for some sub-operations?
+- [ ] Separation of event counters vs sizes vs others?
+- [ ] Use https://github.com/Yoric/telemetry.rs?
 
 ## Problem reporting infrastructure
 
@@ -74,9 +78,10 @@
 
 ## Bands
 
-- [x] Start/finish a band; make band directory.
-- [x] Write some files into a band.
-- [ ] Detect and cope with incomplete bands.
+  - [x] Start/finish a band; make band directory.
+  - [x] Write some files into a band.
+  - [ ] **Add band start and end files.**
+  - [ ] Detect and cope with incomplete bands.
 
 ## Make a backup
 
@@ -148,11 +153,23 @@
 - [ ] lock file in the archive, maybe in the band header?
 
 ## Performance
+
 - [ ] Hash the data first, and if it's present, succeed without bothering
-  to compress it. This requires holding it in memory uncompressed until we
-  decide to store it.
+      to compress it.
+
+      This requires holding each block in memory uncompressed until we
+      decide to store it.
 - [ ] For remote or slow storage, keep a local cache of which blocks are present?
-- [ ] Don't load whole data files into memory.
+- [ ] Don't load whole data files into memory, just one block at a time.
+- [ ] Hash and compress in the background?
+
+## Parallelism
+
+All of these need a bounded number of worker threads, and to run a bit ahead
+of the task but to still wait for it to complete.
+
+- [ ] Do compression on a background thread?
+- [ ] Write out on a background thread
 
 ## Security
 - [ ] Salt the hashes to avoid DoS collision attacks, and to enable encryption
