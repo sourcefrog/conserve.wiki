@@ -88,6 +88,7 @@
 - [x] Store file body as data blocks
 - [x] Walk files or directories in the right order
 - [x] Make apaths start with / so we can represent the source root?
+- [ ] Don't dereference symlinks: store them as links
 - [ ] Store more metadata:
   - [ ] Whole-file hash
   - [ ] mtime
