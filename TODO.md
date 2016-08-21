@@ -42,8 +42,8 @@
 - [ ] Count compressed and uncompressed bytes read
 - [x] Show counters at completion of the command
 - [x] Add list of known counters
-- [ ] Reject unknown counter names?
-- [ ] Prettier text representation of statistics
+- [x] Reject unknown counter names?
+- [x] Prettier text representation of statistics
 - [ ] Timing for some sub-operations?
 - [ ] Separation of event counters vs sizes vs others?
 - [ ] Use https://github.com/Yoric/telemetry.rs?
@@ -58,6 +58,8 @@
 - [ ] Add `keep_going` option?
   - Some errors are recoverable (or are warnings) and some are not.
 - [ ] Make a macro like `try!` that logs when it sees an error?
+- [ ] Errors to stderr rather than stdout?
+      Hard to reconcile with use of terminal for colored errors.
 
 ## Index
 
@@ -88,6 +90,7 @@
 - [x] Store file body as data blocks
 - [x] Walk files or directories in the right order
 - [x] Make apaths start with / so we can represent the source root?
+- [x] Don't crash on broken symlinks
 - [ ] Don't dereference symlinks: store them as links
 - [ ] Store more metadata:
   - [ ] Whole-file hash
@@ -102,6 +105,8 @@
 ## Restore
 
 - [ ] restore
+- [ ] Create necessary parent directories on restore even if not specifically
+      present in backup.
 - [ ] cannot overwrite existing directory (unless forced?)
 
 ## Split across blocks
@@ -129,6 +134,10 @@
   - [ ] Wrong hash
   - [ ] Decompression fails
 - [ ] Helper to compare texts and show diff
+- [ ] Move test fixtures to a submodule that can be used by blackbox and
+      whitebox tests?
+- [ ] Helper for blackbox tests: show all output if something fails in the test.
+      (Is it enough to just print output unconditionally?)
 
 ## Validate
 
@@ -138,6 +147,7 @@
 ## Code cleanup
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [x] avoid `Band` holding a reference back to the `Archive`
+- [ ] Use `ArchiveFixture` rather than `scratch_archive`?
 - [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
