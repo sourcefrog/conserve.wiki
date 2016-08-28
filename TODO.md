@@ -45,8 +45,9 @@
 - [x] Reject unknown counter names?
 - [x] Prettier text representation of statistics
 - [ ] Timing for some sub-operations?
-- [ ] Separation of event counters vs sizes vs others?
+- [x] Separation of event counters vs sizes vs others?
 - [ ] Use https://github.com/Yoric/telemetry.rs?
+- [ ] Macro (or function taking a lambda) to time calling a function
 
 ## Problem reporting infrastructure
 
@@ -60,6 +61,7 @@
 - [ ] Make a macro like `try!` that logs when it sees an error?
 - [ ] Errors to stderr rather than stdout?
       Hard to reconcile with use of terminal for colored errors.
+- [ ] Maybe have Conserve-specific error types rather than `io::Error` everywhere?
 
 ## Index
 
@@ -82,7 +84,7 @@
 
   - [x] Start/finish a band; make band directory.
   - [x] Write some files into a band.
-  - [ ] **Add band start and end files.**
+  - [x] Add band start and end files.
   - [ ] Detect and cope with incomplete bands.
 
 ## Make a backup
@@ -91,15 +93,14 @@
 - [x] Walk files or directories in the right order
 - [x] Make apaths start with / so we can represent the source root?
 - [x] Don't crash on broken symlinks
-- [ ] Don't dereference symlinks: store them as links
+- [ ] Store symlinks as symlinks
 - [ ] Store more metadata:
-  - [ ] Whole-file hash
+  - [ ] Whole-file hash, distinct from the list of blocks
   - [ ] mtime
   - [ ] permissions/owner/group
 - [x] Validate names are clean
 - [ ] Add tests for unicode names
 - [ ] Store directory entries
-- [ ] Store symlinks
 - [ ] Exclusions
 
 ## Restore
@@ -134,7 +135,7 @@
   - [ ] Wrong hash
   - [ ] Decompression fails
 - [ ] Helper to compare texts and show diff
-- [ ] Move test fixtures to a submodule that can be used by blackbox and
+- [x] Move test fixtures to a subcrate that can be used by blackbox and
       whitebox tests?
 - [ ] Helper for blackbox tests: show all output if something fails in the test.
       (Is it enough to just print output unconditionally?)
@@ -147,7 +148,7 @@
 ## Code cleanup
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [x] avoid `Band` holding a reference back to the `Archive`
-- [ ] Use `ArchiveFixture` rather than `scratch_archive`?
+- [x] Use `ScratchArchive` rather than `scratch_archive`?
 - [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
