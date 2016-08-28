@@ -18,6 +18,24 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2016-08-28
+
+(In Maui.)
+
+I split out a `conserve_testsupport` subcrate to avoid copied code between the main
+unit tests and the blackbox tests.  This actually feels a bit cleaner than having
+them import a `conserve` library, as I previously was, since it limits what
+dependencies can exist.
+
+## 2016-08-21
+
+Discovered something nice in `a0b0a76`, which is that `ScratchArchive` can implement
+`Deref` and directly act as an `Archive`, while still knowing to clean up after
+itself.
+
+Also new today: stats printed nicely, checks that all counters are registered, and
+Conserve skips rather than failing on symlinks in the source tree.
+
 ## 2016-07-05
 
 (In Philz Redwood City.)
