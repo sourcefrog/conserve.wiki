@@ -4,8 +4,9 @@
   - [x] `conserve backup`
   - [x] `conserve list-sources` -- just show what would be included, in order.
   - [x] `conserve list-bands`
-  - [ ] `conserve ls` -- show contents of archive
+  - [x] `conserve ls` -- show contents of archive
   - [ ] `conserve restore ARCHIVE DEST`
+      [ ] restore file contents
   - [ ] `conserve validate ARCHIVE` -- check internal consistency
   - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
   - [ ] `conserve help`
@@ -44,7 +45,7 @@
 - [x] Add list of known counters
 - [x] Reject unknown counter names?
 - [x] Prettier text representation of statistics
-- [ ] Timing for some sub-operations?
+- [x] Timing for some sub-operations?
 - [x] Separation of event counters vs sizes vs others?
 - [ ] Use https://github.com/Yoric/telemetry.rs?
 - [ ] Macro (or function taking a lambda) to time calling a function
@@ -57,7 +58,7 @@
 - [ ] Report problems
 - [ ] Change log/error statements to use `report`
 - [ ] Add `keep_going` option?
-  - Some errors are recoverable (or are warnings) and some are not.
+  -   Some errors are recoverable (or are warnings) and some are not.
 - [ ] Make a macro like `try!` that logs when it sees an error?
 - [ ] Errors to stderr rather than stdout?
       Hard to reconcile with use of terminal for colored errors.
@@ -184,8 +185,10 @@ of the task but to still wait for it to complete.
 - [ ] Write out on a background thread
 
 ## Security
-- [ ] Salt the hashes to avoid DoS collision attacks, and to enable encryption
-  - [ ] Store the salt in the base tier?
+
+- [ ] Salt the hashes to avoid DoS collision attacks, and to enable encryption.
+  -   Store the salt in the base tier?
+      Requires version bump.
 - [ ] Asymmetric encryption?
 - [ ] Signing?
 
