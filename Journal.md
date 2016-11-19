@@ -18,6 +18,24 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2016-11-19
+
+(Rainy day in California.)
+
+I got a progress bar going, showing the count of files and directories stored,
+bytes, compression, rate etc.
+
+![Screenshot of progress bar](screenshot/20161119-progress.png)
+
+This also should be unified with the code that writes log messages to the
+screen, so they can be synchronized.  Also updates about files saved should be
+part of the progress UI probably not log messages, or not just log messages.
+Perhaps logging progress counts as a different UI for non-terminal cases.
+
+One thing this makes obvious, and that makes it worth having it, is that
+the rate of storing the backup is not all that good for the speed of machine
+I'm testing on: maybe this is due to using Brotli and we should try gzip.
+
 ## 2016-08-28
 
 (In Maui.)
