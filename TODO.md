@@ -5,8 +5,9 @@
   - [x] `conserve list-sources` -- just show what would be included, in order.
   - [x] `conserve list-bands`
   - [x] `conserve ls` -- show contents of archive
-  - [ ] `conserve restore ARCHIVE DEST`
-      [ ] restore file contents
+  - [x] `conserve restore ARCHIVE DEST`
+      [x] restore file contents
+      [ ] restore symlinks
   - [ ] `conserve validate ARCHIVE` -- check internal consistency
   - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
   - [ ] `conserve help`
@@ -29,9 +30,14 @@
   - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html)
     `persist` rather than doing it ourselves.
   - [x] If a block data file already exists, don't bother writing it, even to a temp file.
-
 - [x] Read back blocks from the block data directory.
   - [x] Validate hash when reading back.
+- [ ] 0-byte files should use 0 blocks.
+
+## Performance
+- [ ] Try switching from Brotli to gzip
+- [ ] Use minimal compression on files whose name indicates they're already
+  likely to be compressed (jpg, mpg, mp3, gz, etc)
 
 ## Counters
 
@@ -48,7 +54,19 @@
 - [x] Timing for some sub-operations?
 - [x] Separation of event counters vs sizes vs others?
 - [ ] Use https://github.com/Yoric/telemetry.rs?
-- [ ] Macro (or function taking a lambda) to time calling a function
+- [x] Macro (or function taking a lambda) to time calling a function
+
+## Progress bar
+- [ ] Turn off when !isatty
+      (How to do this on Windows?)
+- [ ] Show current filename: maybe 2-line output?
+- [ ] Integrate with logging:
+      Logs should clear bar, print themselves, newline, then continue.
+- [ ] Show progress within a single file?
+- [ ] Disable progress for operations like `list-bands` that will use stdout
+      for bulk data.
+- [ ] Make it work the same way for restore as backup: don't rely on any
+      backup-specific counters.
 
 ## Problem reporting infrastructure
 
@@ -87,6 +105,7 @@
   - [x] Write some files into a band.
   - [x] Add band start and end files.
   - [ ] Detect and cope with incomplete bands.
+  - [ ] `list-bands` should show start, end, completeness.
 
 ## Make a backup
 
@@ -94,19 +113,20 @@
 - [x] Walk files or directories in the right order
 - [x] Make apaths start with / so we can represent the source root?
 - [x] Don't crash on broken symlinks
-- [ ] Store symlinks as symlinks
+- [x] Store symlinks as symlinks
 - [ ] Store more metadata:
   - [ ] Whole-file hash, distinct from the list of blocks
   - [ ] mtime
   - [ ] permissions/owner/group
 - [x] Validate names are clean
 - [ ] Add tests for unicode names
-- [ ] Store directory entries
+- [x] Store directory entries
 - [ ] Exclusions
 
 ## Restore
 
-- [ ] restore
+- [x] restore
+- [ ] More unit tests for restore.
 - [ ] Create necessary parent directories on restore even if not specifically
       present in backup.
 - [ ] cannot overwrite existing directory (unless forced?)
@@ -140,7 +160,6 @@
       whitebox tests?
 - [ ] Helper for blackbox tests: show all output if something fails in the test.
       (Is it enough to just print output unconditionally?)
-
 ## Validate
 
 - [ ] no unexpected files
@@ -150,6 +169,7 @@
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [x] avoid `Band` holding a reference back to the `Archive`
 - [x] Use `ScratchArchive` rather than `scratch_archive`?
+- [ ] Finish reviewing and integrating `critique` branch
 - [ ] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
@@ -162,8 +182,10 @@
 - [ ] Resume from that filename
 
 ## Locking
+
 - [ ] client-side lock to prevent concurrent updates to the same store?
-- [ ] lock file in the archive, maybe in the band header?
+- [ ] Lock file in the archive, maybe in the band header?
+      Won't work well on cloud storage.
 
 ## Performance
 
@@ -174,14 +196,13 @@
       decide to store it.
 - [ ] For remote or slow storage, keep a local cache of which blocks are present?
 - [ ] Don't load whole data files into memory, just one block at a time.
-- [ ] Hash and compress in the background?
 
 ## Parallelism
 
 All of these need a bounded number of worker threads, and to run a bit ahead
 of the task but to still wait for it to complete.
 
-- [ ] Do compression on a background thread?
+- [ ] Do compression on worker pool.
 - [ ] Write out on a background thread
 
 ## Security
@@ -205,6 +226,7 @@ of the task but to still wait for it to complete.
   - Make this a separate Rust package?
 - [ ] `conserve replicate` to copy bands from an archive without changing the content?
   - Like an ordering-aware `gsutil rsync` or `rsync`
+- [ ] Test on GCS FUSE
 
 ## Questionable features
 - [ ] Store inode numbers and attempt to restore hard links
