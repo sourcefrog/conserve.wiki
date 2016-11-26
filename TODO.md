@@ -35,9 +35,11 @@
 - [ ] 0-byte files should use 0 blocks.
 
 ## Performance
+
 - [ ] Try switching from Brotli to gzip
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
+- [ ] Try using Rust benchmark tests and [`cargo-benchcmp`](https://github.com/BurntSushi/cargo-benchcmp).
 
 ## Counters
 
@@ -57,6 +59,7 @@
 - [x] Macro (or function taking a lambda) to time calling a function
 
 ## Progress bar
+
 - [ ] Turn off when !isatty
       (How to do this on Windows?)
 - [ ] Show current filename: maybe 2-line output?
@@ -170,7 +173,7 @@
 - [x] avoid `Band` holding a reference back to the `Archive`
 - [x] Use `ScratchArchive` rather than `scratch_archive`?
 - [ ] Finish reviewing and integrating `critique` branch
-- [ ] make `apath` a type rather than methods on a string?
+- [x] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
 
