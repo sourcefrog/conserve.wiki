@@ -39,7 +39,9 @@
 - [ ] Try switching from Brotli to gzip
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
-- [ ] Try using Rust benchmark tests and [`cargo-benchcmp`](https://github.com/BurntSushi/cargo-benchcmp).
+- [x] Try using Rust benchmark tests
+- [ ] Try https://github.com/BurntSushi/cargo-benchcmp
+- [ ] Try https://github.com/TyOverby/flame flamegraph profiling
 
 ## Counters
 
@@ -60,8 +62,7 @@
 
 ## Progress bar
 
-- [ ] Turn off when !isatty
-      (How to do this on Windows?)
+- [ ] Turn off when !isatty, maybe using https://github.com/dtolnay/isatty.
 - [ ] Show current filename: maybe 2-line output?
 - [ ] Integrate with logging:
       Logs should clear bar, print themselves, newline, then continue.
@@ -70,6 +71,7 @@
       for bulk data.
 - [ ] Make it work the same way for restore as backup: don't rely on any
       backup-specific counters.
+- [ ] Leave final state on screen at the end.
 
 ## Problem reporting infrastructure
 
@@ -163,16 +165,18 @@
       whitebox tests?
 - [ ] Helper for blackbox tests: show all output if something fails in the test.
       (Is it enough to just print output unconditionally?)
+
 ## Validate
 
 - [ ] no unexpected files
 - [ ] hash of data files is as expected
 
 ## Code cleanup
+
 - [x] use `match ... if` not nested `if` to unpack `AlreadyExists` etc
 - [x] avoid `Band` holding a reference back to the `Archive`
 - [x] Use `ScratchArchive` rather than `scratch_archive`?
-- [ ] Finish reviewing and integrating `critique` branch
+- [x] Finish reviewing and integrating `critique` branch
 - [x] make `apath` a type rather than methods on a string?
 
 ## Resume interrupted backup
@@ -194,7 +198,6 @@
 
 - [ ] Hash the data first, and if it's present, succeed without bothering
       to compress it.
-
       This requires holding each block in memory uncompressed until we
       decide to store it.
 - [ ] For remote or slow storage, keep a local cache of which blocks are present?
@@ -216,7 +219,7 @@ of the task but to still wait for it to complete.
 - [ ] Asymmetric encryption?
 - [ ] Signing?
 
-## Higher-tier bands
+## Incremental backups / tiered bands
 
 - [x] Write multiple top-level bands so that you can make more than one backup to an archive.
 - [ ] Higher-tier bands
@@ -225,6 +228,7 @@ of the task but to still wait for it to complete.
 - [ ] Mark files as deleted if removed since previous tier.
 
 ## Cloud storage
+
 - [ ] VFS abstraction
   - Make this a separate Rust package?
 - [ ] `conserve replicate` to copy bands from an archive without changing the content?
@@ -232,5 +236,6 @@ of the task but to still wait for it to complete.
 - [ ] Test on GCS FUSE
 
 ## Questionable features
+
 - [ ] Store inode numbers and attempt to restore hard links
 - [ ] Store file types other than file/dir/symlink
