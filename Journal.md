@@ -18,6 +18,14 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2016-11-27
+
+Restore now restores symlinks.
+
+I'm thinking perhaps in-process integration tests against the API would be a
+good idea. That requires building a library not just a binary, which might
+break Clippy.  But Clippy is nice but not critical.
+
 ## 2016-11-19
 
 (Rainy day in California.)

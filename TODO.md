@@ -7,7 +7,7 @@
   - [x] `conserve ls` -- show contents of archive
   - [x] `conserve restore ARCHIVE DEST`
       [x] restore file contents
-      [ ] restore symlinks
+      [x] restore symlinks
   - [ ] `conserve validate ARCHIVE` -- check internal consistency
   - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
   - [ ] `conserve help`
