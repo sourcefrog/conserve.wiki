@@ -6,8 +6,8 @@
   - [x] `conserve list-bands`
   - [x] `conserve ls` -- show contents of archive
   - [x] `conserve restore ARCHIVE DEST`
-      [x] restore file contents
-      [x] restore symlinks
+    - [x] restore file contents
+    - [x] restore symlinks
   - [ ] `conserve validate ARCHIVE` -- check internal consistency
   - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
   - [ ] `conserve help`
@@ -62,6 +62,9 @@
 
 ## Progress bar
 
+- [ ] **Fix progress and logging for restore.**
+  - [ ] Make it work the same way for restore as backup: don't rely on any
+        backup-specific counters.
 - [ ] Turn off when !isatty, maybe using https://github.com/dtolnay/isatty.
 - [ ] Show current filename: maybe 2-line output?
 - [ ] Integrate with logging:
@@ -69,8 +72,6 @@
 - [ ] Show progress within a single file?
 - [ ] Disable progress for operations like `list-bands` that will use stdout
       for bulk data.
-- [ ] Make it work the same way for restore as backup: don't rely on any
-      backup-specific counters.
 - [ ] Leave final state on screen at the end.
 
 ## Problem reporting infrastructure
