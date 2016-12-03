@@ -1,22 +1,24 @@
+# Conserve TODO
+
 ## CLI and overall user stories
 
-  - [x] `conserve init`
-  - [x] `conserve backup`
-  - [x] `conserve list-sources` -- just show what would be included, in order.
-  - [x] `conserve list-bands`
-  - [x] `conserve ls` -- show contents of archive
-  - [x] `conserve restore ARCHIVE DEST`
-    - [x] restore file contents
-    - [x] restore symlinks
-  - [ ] `conserve validate ARCHIVE` -- check internal consistency
-  - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
-  - [ ] `conserve help`
-    - [x] Maybe remove the manpage (at least as a primary source) and just have help?
-  - [ ] `conserve purge`
+- [x] `conserve init`
+- [x] `conserve backup`
+- [x] `conserve list-sources` -- just show what would be included, in order.
+- [x] `conserve list-bands`
+- [x] `conserve ls` -- show contents of archive
+- [x] `conserve restore ARCHIVE DEST`
+  - [x] restore file contents
+  - [x] restore symlinks
+- [ ] `conserve validate ARCHIVE` -- check internal consistency
+- [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
+- [ ] `conserve help`
+  - [x] Maybe remove the manpage (at least as a primary source) and just have help?
+- [ ] `conserve purge`
 
 ## CLI infrastructure
 
-  - [x] Set return code based on problems reported
+- [x] Set return code based on problems reported
 
 ## Basic data block storage
 
@@ -29,7 +31,8 @@
   - [x] It's ok if an identical file already exists
   - [x] Use Rust [`tempfile`](https://stebalien.github.io/tempfile/tempfile/struct.NamedTempFile.html)
     `persist` rather than doing it ourselves.
-  - [x] If a block data file already exists, don't bother writing it, even to a temp file.
+  - [x] If a block data file already exists, don't bother writing it, even to
+    a temp file.
 - [x] Read back blocks from the block data directory.
   - [x] Validate hash when reading back.
 - [ ] 0-byte files should use 0 blocks.
@@ -40,8 +43,18 @@
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
 - [x] Try using Rust benchmark tests
-- [ ] Try https://github.com/BurntSushi/cargo-benchcmp
-- [ ] Try https://github.com/TyOverby/flame flamegraph profiling
+- [ ] Move benchmarks to `benches/` so they work more smoothly across Rust
+  versions.
+- [ ] Try <https://github.com/BurntSushi/cargo-benchcmp>
+- [ ] Try <https://github.com/TyOverby/flame> flamegraph profiling.
+  (May not be useful if the compression/hashing/etc is very tightly
+  interleaved?  But we can still try.)
+- [ ] Hash the data first, and if it's present, succeed without bothering
+      to compress it.
+      This requires holding each block in memory uncompressed until we
+      decide to store it.
+- [ ] For remote or slow storage, keep a local cache of which blocks are present?
+- [ ] Don't load whole data files into memory, just one block at a time.
 
 ## Counters
 
@@ -57,7 +70,6 @@
 - [x] Prettier text representation of statistics
 - [x] Timing for some sub-operations?
 - [x] Separation of event counters vs sizes vs others?
-- [ ] Use https://github.com/Yoric/telemetry.rs?
 - [x] Macro (or function taking a lambda) to time calling a function
 
 ## Progress bar
@@ -65,7 +77,7 @@
 - [ ] **Fix progress and logging for restore.**
   - [ ] Make it work the same way for restore as backup: don't rely on any
         backup-specific counters.
-- [ ] Turn off when !isatty, maybe using https://github.com/dtolnay/isatty.
+- [ ] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
 - [ ] Show current filename: maybe 2-line output?
 - [ ] Integrate with logging:
       Logs should clear bar, print themselves, newline, then continue.
@@ -82,7 +94,7 @@
 - [ ] Report problems
 - [ ] Change log/error statements to use `report`
 - [ ] Add `keep_going` option?
-  -   Some errors are recoverable (or are warnings) and some are not.
+  - Some errors are recoverable (or are warnings) and some are not.
 - [ ] Make a macro like `try!` that logs when it sees an error?
 - [ ] Errors to stderr rather than stdout?
       Hard to reconcile with use of terminal for colored errors.
@@ -107,11 +119,11 @@
 
 ## Bands
 
-  - [x] Start/finish a band; make band directory.
-  - [x] Write some files into a band.
-  - [x] Add band start and end files.
-  - [ ] Detect and cope with incomplete bands.
-  - [ ] `list-bands` should show start, end, completeness.
+- [x] Start/finish a band; make band directory.
+- [x] Write some files into a band.
+- [x] Add band start and end files.
+- [ ] Detect and cope with incomplete bands.
+- [ ] `list-bands` should show start, end, completeness.
 
 ## Make a backup
 
@@ -144,19 +156,21 @@
 
 ## Robustness
 
-- [ ] Test handling of various broken archives - perhaps needs some scripts or infrastructure to construct them
- - [ ] decompression failure
- - [ ] missing block
- - [ ] bad block
- - [ ] missing index file
+- [ ] Test handling of various broken archives - perhaps needs some scripts
+  or infrastructure to construct them
+- [ ] decompression failure
+- [ ] missing block
+- [ ] bad block
+- [ ] missing index file
 - [ ] File is removed during reading of index
 
 ## Testing
 
-- [ ] Test performance of block storage by looking at counts: semi-white-box test of side effects
+- [ ] Test performance of block storage by looking at counts: semi-white-box
+  test of side effects
 - [x] Migrate from Cram to native Rust tests
   - Is there a Cram-like thing in Rust? Should I write one?
-  - https://www.reddit.com/r/rust/comments/3e6zpq/anyone_doing_functional_tests_for_cli_apps_in_rust/
+  - <https://www.reddit.com/r/rust/comments/3e6zpq/anyone_doing_functional_tests_for_cli_apps_in_rust/>
 - [ ] Filesystem wrapper to allow injecting faults
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
@@ -195,15 +209,6 @@
 - [ ] Lock file in the archive, maybe in the band header?
       Won't work well on cloud storage.
 
-## Performance
-
-- [ ] Hash the data first, and if it's present, succeed without bothering
-      to compress it.
-      This requires holding each block in memory uncompressed until we
-      decide to store it.
-- [ ] For remote or slow storage, keep a local cache of which blocks are present?
-- [ ] Don't load whole data files into memory, just one block at a time.
-
 ## Parallelism
 
 All of these need a bounded number of worker threads, and to run a bit ahead
@@ -215,14 +220,14 @@ of the task but to still wait for it to complete.
 ## Security
 
 - [ ] Salt the hashes to avoid DoS collision attacks, and to enable encryption.
-  -   Store the salt in the base tier?
-      Requires version bump.
+  (Store the salt in the base tier? Requires version bump.)
 - [ ] Asymmetric encryption?
 - [ ] Signing?
 
 ## Incremental backups / tiered bands
 
-- [x] Write multiple top-level bands so that you can make more than one backup to an archive.
+- [x] Write multiple top-level bands so that you can make more than one backup
+  to an archive.
 - [ ] Higher-tier bands
 - [ ] Only store blocks not in the parent directory
 - [ ] Don't store index entries that are unchanged vs the parent
