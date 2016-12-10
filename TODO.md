@@ -175,11 +175,12 @@
 - [ ] Detection of corrupt block:
   - [ ] Wrong hash
   - [ ] Decompression fails
-- [ ] Helper to compare texts and show diff
+- [ ] Helper to compare trees and show diff
 - [x] Move test fixtures to a subcrate that can be used by blackbox and
       whitebox tests?
 - [ ] Helper for blackbox tests: show all output if something fails in the test.
       (Is it enough to just print output unconditionally?)
+- [ ] Rename `testsupport` to a seperable `treebuilder`?
 
 ## Validate
 
