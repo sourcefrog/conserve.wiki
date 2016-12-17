@@ -61,6 +61,14 @@ Happily it turns out that `sync` on every file is pretty cheap according to
 `conserve --stats`, taking <0.1s even in a whole backup taking many tens
 of seconds.  I have not yet tested on Windows or with a magnetic disk though.
 
+### Progress bar and messages
+
+For the terminal UI, we need one object that synchronizes log messages with
+the progress bar ([#52]).
+
+[#52]: https://github.com/sourcefrog/conserve/issues/52
+
+
 ## 2016-11-27
 
 Restore now restores symlinks.
