@@ -18,6 +18,26 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2016-12-17
+
+Write speeds were looking rather bad, only about 1-2MB/s on a fast machine.
+As an easy step towards that I have turned down Brotli compression from 9 to
+4, which still seems to compress well and gives us ~40MB/s.
+
+There's a lot more we can do there including compressing on multiple threads,
+which should be reasonably safe and straightforward in Rust, and skipping
+uncompressible files.
+
+As it is at the moment though, on my Macbook Pro, tarring the conserve directory
+takes 8.2s and a Conserve backup takes 6.51s elapsed, and they are 66MB and 65MB
+respectively.  So it's broadly OK.
+
+----
+
+Other recent changes are switching from `docopt` to `clap` where the
+declarations of the options are to my taste a bit easier to maintain and it
+gives nice help for subcommands.
+
 ## 2016-11-27
 
 Restore now restores symlinks.
