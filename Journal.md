@@ -20,6 +20,8 @@ enhance the reflective process.
 
 ## 2016-12-17
 
+### Brotli speed
+
 Write speeds were looking rather bad, only about 1-2MB/s on a fast machine.
 As an easy step towards that I have turned down Brotli compression from 9 to
 4, which still seems to compress well and gives us ~40MB/s.
@@ -32,11 +34,32 @@ As it is at the moment though, on my Macbook Pro, tarring the conserve directory
 takes 8.2s and a Conserve backup takes 6.51s elapsed, and they are 66MB and 65MB
 respectively.  So it's broadly OK.
 
-----
+Though, it still seems pretty slow on a slow ARM machine, with compression at
+only about 3MB/s.  [From benchmarks][brotli-speed], gzip might be a better bet
+where compression speed matters, as it does here.
+
+[brotli-speed]: https://www.opencpu.org/posts/brotli-benchmarks/
+
+### clap
 
 Other recent changes are switching from `docopt` to `clap` where the
 declarations of the options are to my taste a bit easier to maintain and it
 gives nice help for subcommands.
+
+### sync
+
+Conserve now always flushes files to disk as they're written.  What I'm trying
+to avoid here is, after a crash or sudden power loss, having an index file
+that shows that certain files have been backed up, but the data files for them
+were lost.
+
+Unless Conserve walks all the data files when resuming, which would
+be slow, it won't notice this.  (And really it would have to check their
+contents not just that they exist.)
+
+Happily it turns out that `sync` on every file is pretty cheap according to
+`conserve --stats`, taking <0.1s even in a whole backup taking many tens
+of seconds.  I have not yet tested on Windows or with a magnetic disk though.
 
 ## 2016-11-27
 
