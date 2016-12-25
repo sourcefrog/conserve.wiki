@@ -18,6 +18,30 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+
+## 2016-12-25
+
+:santa: :computer: :christmas_tree:
+
+Progress bar and log messages are now nicely synchronized.  It turns out there's
+a bug in either Rust's `term` package or iTerm2 or both, which caused some
+screen corruption.  You can optionally see filenames go by with `-v`.
+
+I'd kind of like to show the current filename in the progress bar and not
+scroll them all by, as Ninja and Bazel do.  Perhaps that's not the most
+important, but:
+
+ - visible performance is sometimes as important as actual
+ - transparency is good for debugging
+ - knowing what's being backed up is useful
+
+Also, turns out that some of the slow performance I saw on Windows 10 was due to
+the Windows Defender anti-virus.  For now, may be easiest to turn that off for
+the archive directory, since it's unlikely to find anything interesting.  That
+was in part due to the progress UI making it very obvious that machine was
+unexpectedly slow.
+
+
 ## 2016-12-17
 
 ### Brotli speed
