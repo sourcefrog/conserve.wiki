@@ -123,7 +123,7 @@ Camlistore (https://camlistore.org/doc/overview):
 
 Differences:
 
-Conserve is focussed only on storing filesystem trees, whereas Camlistore can store file trees and also unstructured data such as photos.  Camlistore can extract data from social networks.  You can look at Conserve as being less ambitious, or more focussed.
+Conserve is focused only on storing filesystem trees, whereas Camlistore can store file trees and also unstructured data such as photos.  Camlistore can extract data from social networks.  You can look at Conserve as being less ambitious, or more focussed.
 
 Camlistore indexes the contents of what it stores and can search them and Conserve probably would not.
 
@@ -134,3 +134,40 @@ Similarities:
  * Storage, once written, is physically read-only until deleted. 
 
  * Targets cloud storage, assuming only GET, PUT, and LIST operations.
+
+
+# Borg
+
+https://github.com/borgbackup/borg, https://borgbackup.readthedocs.io/en/stable/
+
+[Borg is a fork of Attic](https://borgbackup.readthedocs.io/en/stable/faq.html#why-was-borg-forked-from-attic).
+
+Borg's and Attic's charter and basic storage format is very similar to that of Conserve.
+
+Notable differences:
+
+ * Borg has been around longer, has more contributors, and has been far more extensively exercised.
+
+ * Borg has some features that Conserve would like to have but does not yet, including:
+
+   * Mountable as a filesystem
+   * Web viewer
+ 
+ * [Borg backups can be resumed if they are interrupted](https://borgbackup.readthedocs.io/en/stable/faq.html#if-a-backup-stops-mid-way-does-the-already-backed-up-data-stay-there), although this seems to require later manual cleanup of the checkpoints.  However, [Borg loses its work if interrupted in the middle of a single large file](https://borgbackup.readthedocs.io/en/stable/faq.html#how-can-i-backup-huge-file-s-over-a-unstable-connection), which Conserve should accommodate.
+
+ * Borg is in Python plus some C and Cython, and Conserve is in Rust:
+
+   * Having written lots of Python, I (@sourcefrog) don't want to use it any more for production software that is performance-critical, reliable, a security boundary, parallel, or that deals with Unicode.  Backup systems are all of these.
+   * Rust is potentially faster for CPU-bound operations.
+   * Python is basically able to only use a single CPU core while Conserve should be able to parallelize extensively for compression and IO.  (But this is not implemented yet.)
+   * Borg implements its own encryption format.  I have considered encryption in a future Conserve format but might defer this to a lower-level filesystem.
+
+ * Borg implements its own encryption format.  I have mixed feelings about doing this in Conserve rather than relying on an underlying encrypted filesystem.
+
+ * Borg relies on a local cache directory, [without which it will not deduplicate](https://borgbackup.readthedocs.io/en/stable/faq.html#can-i-backup-from-multiple-servers-into-a-single-repository) and [which can reported grow too big](https://borgbackup.readthedocs.io/en/stable/faq.html#the-borg-cache-eats-way-too-much-disk-space-what-can-i-do).  In Duplicity the local cache seemed to be a source of fragility and potentially poor performance and there are indications it may be the same in Borg.  In Conserve I would like to avoid relying on a cache for typical cases although obviously sometimes it can be a win (e.g., repeated interrogation of a remote archive.)
+
+ * Borg has its own protocol over SSH; for Conserve I would probably at first just use remote filesystem access.
+
+ * Borg stores (shared and exclusive) locks in the archive which may not work well on weakly consistent network or cloud filesystems.
+
+ * Borg chunks can be shared across multiple archives of different directories, and arbitrarily shared across different versions of those archives.  I'm not sure yet how they manage garbage collection of chunks.
