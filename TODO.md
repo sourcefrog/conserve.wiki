@@ -229,6 +229,7 @@ of the task but to still wait for it to complete.
 
 - [x] Write multiple top-level bands so that you can make more than one backup
   to an archive.
+- [ ] Change to the approach in [Rethinking-bands](Rethinking-bands.md), 
 - [ ] Higher-tier bands
 - [ ] Only store blocks not in the parent directory
 - [ ] Don't store index entries that are unchanged vs the parent

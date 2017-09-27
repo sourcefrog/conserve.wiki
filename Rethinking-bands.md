@@ -2,9 +2,9 @@
 
 Let's say we'll keep the principle that data once written is not handled or rearranged until it is purged.  I find this very attractive: every time it's rewritten there is some chance of a bug, some chance the filesystem will crash at an inopportune time, some chance of an IO error.  Data at rest can be lost too but it is less at risk.
 
-There are some other goals around how data is purged: it should not need a global lock on the archive, because that also is hard to do totally safely on weakly consistent filesystems.  In the absence of a lock it should be safe against other processes simultaneously writing into the archive.  It should not require walking the entire index, or multiple indices. 
+There are some other goals around how data is purged: it should not need a global lock on the archive, because that also is hard to do totally safely on weakly consistent filesystems.  In the absence of a lock it should be safe against other processes simultaneously writing into the archive.  It should not require walking the entire index, or multiple indices.
 
-The implication _seems_ to be that blocks are stored such that we can tell which indices can possibly reference them, so they are deleted only when 
+The implication _seems_ to be that blocks are stored such that we can tell which indices can possibly reference them, so they are deleted only when
 
 ## Problems with bands
 
@@ -16,7 +16,7 @@ Why are we replicating that block 11x?  Why not just store all data into the ann
 
 ## An alternative
 
-If we knew data would never be retired, we could just have a large global block pool with no deletions and this would be, trivially, safe with regard to deletions (which never happen.)
+If we knew data would never be retired, we could just have a large global block pool with no deletions and this would be, trivially, safe with regard to deletions (which never happen.)  But this is not quite feasible: we do need a way to expire data.
 
 Suppose we committed up front to a certain backup scheme, for example: _retain weekly backups forever, daily backups for a month, hourly backups for a week_.
 
@@ -29,3 +29,7 @@ This scheme seems to work best when the bottom tier is set to never expire, beca
 It would be possible to instead have the bottom tier turn over say every year, but in this approach we would then end up storing a full copy every *P/2*, and the bottom tier will on average hold two copies of the whole tree.  In that case we'd come back to saying, perhaps it's easiest just to store the bottom tier forever: it may use no more space in many scenarios.
 
 Or, perhaps rather than starting a new pool for the bottom tier, you would want at that time to just start a new backup to new larger media.
+
+The difference versus the previous approach is that there can be multiple backup versions sharing a single block pool.
+
+Question: then how do we know which pools apply to a given backup? Perhaps they can also be explicitly nested, but allowing for multiple indexes per pool.
