@@ -18,6 +18,323 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2017-09-30
+
+:coffee:
+
+Backups are still surprisingly slow for the amount of work they're doing.
+I suspect maybe it's the still-remaining sync calls, or Brotli.
+
+It'd be good to add some [Rust benchmarks][benchmarks]: it's just a little
+complicated by the fact the interesting ones must write at least to a tempdir.
+
+[benchmarks]: https://doc.rust-lang.org/1.7.0/book/benchmark-tests.html
+
+So on the `deflate` branch a backup of the tree from `~/tmp/test-backup-input`
+on `optimist` takes
+
+    time ./target/release/conserve  --stats backup ~/Backup/conserve.c4 .
+     2:56     1020 files     410 dirs     443MB => 171MB      62%    2.5MB/s      176.12 real        42.32 user       129.18 sys
+
+By contrast `cp` of that tree takes
+
+        1.32 real         0.02 user         0.85 sys
+
+So both the user and system time are too high. `sync` might account for the
+system time. Or perhaps the hashes.
+
+    time find ~/tmp/test-backup-input -type f -exec b2sum '{}' \;
+    ...
+    4.84 real         1.98 user         1.26 sys
+
+So not trivial but still orders of magnitude less...
+
+Also why are the stats not showing up? Because I need `-v`, and probably should
+just make that imply `--stats`.
+
+So that claims that the majority of the time is in `block.compress`:
+
+    Stats:
+    Counts:
+      block                                          977
+      block.already_present                           50
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124441 171220928        62%
+      index                                       510908    128044        75%
+    Durations (seconds):
+      block.compress                             136.646
+      block.hash                                   0.928
+      index.compress                               0.107
+      index.encode                                 0.002
+      source.read                                  0.126
+      sync                                         0.514
+
+          178.69 real        42.49 user       130.95 sys
+
+That report _claims_ little time in `sync` which seems surprising, but the
+measurement should be correct - unless it causes knock-on effects after the
+function returns. And this is on SSD, it's probably much worse on HD.
+
+Let's see how that looks on brotli - wow, remarkably faster!
+
+    Stats:
+    Counts:
+      block                                          980
+      block.already_present                           47
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124711 136077557        70%
+      index                                       510908     91886        83%
+    Durations (seconds):
+      block.compress                              10.768
+      block.hash                                   0.936
+      index.compress                               0.016
+      index.encode                                 0.003
+      source.read                                  0.126
+      sync                                         0.402
+
+           15.80 real        12.41 user         2.60 sys
+
+Inserting a `BufWriter` seems to help a lot:
+
+    Durations (seconds):
+      block.compress                              27.183
+      block.hash                                   0.927
+      index.compress                               0.106
+      index.encode                                 0.002
+      source.read                                  0.189
+      sync                                         0.483
+
+By contrast just compressing all these files takes a while:
+
+    time find . -type f -exec gzip -c '{}' \; >/dev/null
+       25.97 real        22.63 user         1.64 sys
+
+With a refactor of compression code to write to an in-memory buffer, it's
+unfortunately slower :/
+
+    Durations (seconds):
+      block.compress                              30.150
+      block.hash                                   0.930
+      block.write                                  0.083
+      index.compress                               0.110
+      index.encode                                 0.003
+      source.read                                  0.844
+      sync                                         0.475
+
+Without that change,
+
+    Durations (seconds):
+      block.compress                              27.653
+      block.hash                                   0.964
+      index.compress                               0.111
+      index.encode                                 0.004
+      source.read                                  0.147
+      sync                                         0.466
+
+           33.04 real        26.96 user         3.71 sys
+
+With early detection of already-present blocks:
+
+I wonder if linking through flate2 to a C implementation would help this.
+
+    Stats:
+    Counts:
+      block                                          980
+      block.already_present                           47
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124711 176384298        61%
+      index                                       510908    123277        76%
+    Durations (seconds):
+      block.compress                              27.124
+      block.hash                                   1.123
+      block.write                                  0.107
+      index.compress                               0.124
+      index.encode                                 0.004
+      source.read                                  0.224
+      sync                                         0.462
+
+           30.46 real        24.81 user         3.73 sys
+
+Perhaps, writing everything to an in-memory buffer is causing excessive
+double-buffering and copying. Perhaps BufWriter is smarter about only buffering
+small writes?
+
+With a BufWriter, not a really obvious change:
+
+    Durations (seconds):
+      block.compress                              27.836
+      block.hash                                   1.024
+      index.compress                               0.113
+      index.encode                                 0.002
+      source.read                                  0.219
+      sync                                         0.481
+
+           30.80 real        25.33 user         3.89 sys
+
+I think eventually we either need a cheaper compressor, multi-threading of it,
+and to be smarter about not using it on incompressible files. However, many
+of these files are compressible, it's just a fair bit of data.
+
+So this was overall 444MB in 30.8s elapsed, 14MB/s.
+
+`tar cz` on the same directory writing to a file is
+
+    21.77 real        21.08 user         0.44 sys
+    25.47 real        22.14 user         0.66 sys
+
+So we're 1.2x to 1.4x slower: not terrible but definitely room for improvement.
+
+I'm still seeing the Brotli code as much faster, which is really surprising,
+completing this backup in less time and with substantially better compression:
+
+    Counts:
+      block                                          980
+      block.already_present                           47
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124711 136077557        70%
+      index                                       510908     91886        83%
+    Durations (seconds):
+      block.compress                              11.735
+      block.hash                                   0.991
+      index.compress                               0.009
+      index.encode                                 0.002
+      source.read                                  0.145
+      sync                                         0.423
+
+           17.46 real        12.96 user         2.78 sys
+
+Perhaps it's just due to linking in a highly optimized C compressor vs a perhaps
+more naive Rust flate implementation?
+
+Trying flate2-rs does bring a big improvement although surprisingly still
+neither as fast nor as compact as Brotli:
+
+    Stats:
+    Counts:
+      block                                          980
+      block.already_present                           47
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124711 147252049        67%
+      index                                       510908    123277        76%
+    Durations (seconds):
+      block.compress                              22.407
+      block.hash                                   1.009
+      index.compress                               0.118
+      index.encode                                 0.002
+      source.read                                  0.562
+      sync                                         0.418
+
+           25.88 real        22.99 user         1.22 sys
+
+Going back to Brotli2 but in the new code structure, at level 9 it's a lot
+slower. At level 4, much faster.
+
+OK so using flate2 with `Compression::Fast` makes it much faster and still
+pretty good compression:
+
+    Bytes (before and after compression):
+      block                                    444124711 168512000        63%
+      index                                       510908    123277        76%
+    Durations (seconds):
+      block.compress                               3.623
+      block.hash                                   0.984
+      index.compress                               0.104
+      index.encode                                 0.001
+      source.read                                  0.248
+      sync                                         0.447
+
+            6.50 real         4.46 user         0.98 sys
+
+So, honestly, given high compression is not an overriding priority, perhaps the
+simple thing is to stick with flate2 or deflate and just set it to be fast.
+At any rate that gives the user a lot of dynamic range and this can easily be
+exposed as an option.
+
+It would be interesting to show a histogram of per-file compression ratios.
+
+Let's try Snappy from https://docs.rs/crate/snap/0.2.2:
+
+    Stats:
+    Counts:
+      block                                          980
+      block.already_present                           47
+      dir                                            419
+      file                                          1027
+      index.hunk                                       2
+      source.selected                               1446
+      source.visited.directories                     419
+    Bytes (before and after compression):
+      block                                    444124711 206257381        54%
+      index                                       510908    123277        76%
+    Durations (seconds):
+      block.compress                               1.332
+      block.hash                                   1.024
+      index.compress                               0.109
+      index.encode                                 0.002
+      source.read                                  0.760
+      sync                                         0.475
+
+            4.92 real         2.27 user         1.07 sys
+
+So, distinctly less compression, but indeed pretty snappy, storing 88MB/s: and
+it's still reduced by a factor of 2x on this tree. I like that speed.
+
+I'd suspect many backups will have many files that are poorly compressible
+anyhow.
+
+I note from https://docs.rs/snap/0.2.2/snap/struct.Writer.html that their
+Writer does some buffering already, so we could remove that, and it uses
+the Snappy framing format which we might not want. Doing without them it's even
+a bit faster,
+
+    Durations (seconds):
+      block.compress                               1.213
+      block.hash                                   1.037
+      index.compress                               0.103
+      index.encode                                 0.002
+      source.read                                  0.238
+      sync                                         0.474
+
+            4.47 real         2.05 user         1.12 sys
+
+Very surprisingly the BufWriter seems to be helping performance substantially
+vs writing direct to the NamedTemporaryFile, but I'll take it.
+
+    Durations (seconds):
+      block.compress                               1.191
+      block.hash                                   1.008
+      index.compress                               0.100
+      index.encode                                 0.001
+      source.read                                  0.228
+      sync                                         0.485
+
+            4.10 real         2.03 user         0.96 sys
+
 
 ## 2016-12-25
 

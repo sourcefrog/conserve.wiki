@@ -49,12 +49,13 @@
 - [ ] Try <https://github.com/TyOverby/flame> flamegraph profiling.
   (May not be useful if the compression/hashing/etc is very tightly
   interleaved?  But we can still try.)
-- [ ] Hash the data first, and if it's present, succeed without bothering
+- [x] Hash the data first, and if it's present, succeed without bothering
       to compress it.
       This requires holding each block in memory uncompressed until we
       decide to store it.
 - [ ] For remote or slow storage, keep a local cache of which blocks are present?
 - [ ] Don't load whole data files into memory, just one block at a time.
+- [ ] Option to `sync` or not.
 
 ## Counters
 
@@ -74,6 +75,8 @@
 
 ## Progress bar
 
+- [ ] Show compression as eg `2.2x` rather than a percentage?
+      May be less ambiguous?
 - [ ] **Fix progress and logging for restore.**
   - [ ] Make it work the same way for restore as backup: don't rely on any
         backup-specific counters.
@@ -85,6 +88,8 @@
 - [ ] Disable progress for operations like `list-bands` that will use stdout
       for bulk data.
 - [ ] Leave final state on screen at the end.
+- [ ] Just always shows stats with `-v`, without needing `--stats`.
+- [ ] Include `getrusage` in stats.
 
 ## Problem reporting infrastructure
 
@@ -229,7 +234,7 @@ of the task but to still wait for it to complete.
 
 - [x] Write multiple top-level bands so that you can make more than one backup
   to an archive.
-- [ ] Change to the approach in [Rethinking-bands](Rethinking-bands.md), 
+- [ ] Change to the approach in [Rethinking-bands](Rethinking-bands.md),
 - [ ] Higher-tier bands
 - [ ] Only store blocks not in the parent directory
 - [ ] Don't store index entries that are unchanged vs the parent
