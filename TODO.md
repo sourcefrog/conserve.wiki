@@ -82,7 +82,7 @@
 - [ ] **Fix progress and logging for restore.**
   - [ ] Make it work the same way for restore as backup: don't rely on any
         backup-specific counters.
-- [ ] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
+- [x] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
 - [ ] Show current filename: maybe 2-line output?
 - [ ] Integrate with logging:
       Logs should clear bar, print themselves, newline, then continue.
@@ -130,7 +130,7 @@
 - [x] Write some files into a band.
 - [x] Add band start and end files.
 - [ ] Detect and cope with incomplete bands.
-- [ ] `list-bands` should show start, end, completeness.
+- [x] `list-bands` should show start, end, completeness.
 
 ## Make a backup
 
