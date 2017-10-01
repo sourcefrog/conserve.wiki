@@ -39,7 +39,9 @@
 
 ## Performance
 
-- [ ] Try switching from Brotli to gzip
+- [x] Faster compression (https://github.com/sourcefrog/conserve/issues/32)
+  - [x] ~~Try switching from Brotli to gzip~~
+  - [x] Try Snappy
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
 - [x] Try using Rust benchmark tests
