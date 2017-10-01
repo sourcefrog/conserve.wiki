@@ -46,7 +46,7 @@
   likely to be compressed (jpg, mpg, mp3, gz, etc)
 - [x] Try using Rust benchmark tests
 - [ ] Move benchmarks to `benches/` so they work more smoothly across Rust
-  versions.
+  versions. (Like in https://llogiq.github.io/2015/06/16/bench.html.)
 - [ ] Try <https://github.com/BurntSushi/cargo-benchcmp>
 - [ ] Try <https://github.com/TyOverby/flame> flamegraph profiling.
   (May not be useful if the compression/hashing/etc is very tightly
