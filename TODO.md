@@ -44,10 +44,6 @@
   - [x] Try Snappy
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
-- [x] Try using Rust benchmark tests
-- [ ] Move benchmarks to `benches/` so they work more smoothly across Rust
-  versions. (Like in https://llogiq.github.io/2015/06/16/bench.html.)
-- [ ] Try <https://github.com/BurntSushi/cargo-benchcmp>
 - [ ] Try <https://github.com/TyOverby/flame> flamegraph profiling.
   (May not be useful if the compression/hashing/etc is very tightly
   interleaved?  But we can still try.)
@@ -84,7 +80,7 @@
         backup-specific counters.
 - [x] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
 - [ ] Show current filename: maybe 2-line output?
-- [ ] Integrate with logging:
+- [x] Integrate with logging:
       Logs should clear bar, print themselves, newline, then continue.
 - [ ] Show progress within a single file?
 - [ ] Disable progress for operations like `list-bands` that will use stdout
