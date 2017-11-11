@@ -171,3 +171,11 @@ Notable differences:
  * Borg stores (shared and exclusive) locks in the archive which may not work well on weakly consistent network or cloud filesystems.
 
  * Borg chunks can be shared across multiple archives of different directories, and arbitrarily shared across different versions of those archives.  I'm not sure yet how they manage garbage collection of chunks.
+
+# Duplicati
+
+To judge from https://github.com/duplicati/duplicati/wiki/Developer-documentation the ideas are very similar, and as of 2017 it is much more complete.
+
+Duplicati seems to rely on a local database (although with an option to recreate it), which I would like to avoid in Conserve because this has been a failure point in Duplicity.
+
+TODO: More details, https://github.com/sourcefrog/conserve/issues/63
