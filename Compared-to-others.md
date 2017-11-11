@@ -178,4 +178,6 @@ To judge from https://github.com/duplicati/duplicati/wiki/Developer-documentatio
 
 Duplicati seems to rely on a local database (although with an option to recreate it), which I would like to avoid in Conserve because this has been a failure point in Duplicity.
 
+I can't find enough details on the format to assess that.
+
 TODO: More details, https://github.com/sourcefrog/conserve/issues/63
