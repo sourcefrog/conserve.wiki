@@ -39,13 +39,11 @@
 
 ## Performance
 
-- [ ] Try switching from Brotli to gzip
+- [x] Faster compression (https://github.com/sourcefrog/conserve/issues/32)
+  - [x] ~~Try switching from Brotli to gzip~~
+  - [x] Try Snappy
 - [ ] Use minimal compression on files whose name indicates they're already
   likely to be compressed (jpg, mpg, mp3, gz, etc)
-- [x] Try using Rust benchmark tests
-- [ ] Move benchmarks to `benches/` so they work more smoothly across Rust
-  versions.
-- [ ] Try <https://github.com/BurntSushi/cargo-benchcmp>
 - [ ] Try <https://github.com/TyOverby/flame> flamegraph profiling.
   (May not be useful if the compression/hashing/etc is very tightly
   interleaved?  But we can still try.)
@@ -80,9 +78,9 @@
 - [ ] **Fix progress and logging for restore.**
   - [ ] Make it work the same way for restore as backup: don't rely on any
         backup-specific counters.
-- [ ] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
+- [x] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
 - [ ] Show current filename: maybe 2-line output?
-- [ ] Integrate with logging:
+- [x] Integrate with logging:
       Logs should clear bar, print themselves, newline, then continue.
 - [ ] Show progress within a single file?
 - [ ] Disable progress for operations like `list-bands` that will use stdout
@@ -128,7 +126,7 @@
 - [x] Write some files into a band.
 - [x] Add band start and end files.
 - [ ] Detect and cope with incomplete bands.
-- [ ] `list-bands` should show start, end, completeness.
+- [x] `list-bands` should show start, end, completeness.
 
 ## Make a backup
 
