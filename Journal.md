@@ -18,6 +18,15 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2017-12-23
+
+:santa:
+
+I added a `StoredFile` and `StoredTree` that abstract a bit from code such as
+`restore` exactly how files are stored across blocks etc. This is intended as
+a foundation for splitting files across multiple blocks and for incremental
+backups.
+
 ## 2017-09-30
 
 :coffee:
