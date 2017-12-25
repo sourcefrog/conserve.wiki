@@ -35,7 +35,7 @@
     a temp file.
 - [x] Read back blocks from the block data directory.
   - [x] Validate hash when reading back.
-- [ ] 0-byte files should use 0 blocks.
+- [x] 0-byte files should use 0 blocks.
 
 ## Performance
 
@@ -73,7 +73,7 @@
 
 ## Progress bar
 
-- [ ] Show compression as eg `2.2x` rather than a percentage?
+- [x] Show compression as eg `2.2x` rather than a percentage?
       May be less ambiguous?
 - [ ] **Fix progress and logging for restore.**
   - [ ] Make it work the same way for restore as backup: don't rely on any
@@ -136,7 +136,7 @@
 - [x] Don't crash on broken symlinks
 - [x] Store symlinks as symlinks
 - [ ] Store more metadata:
-  - [ ] Whole-file hash, distinct from the list of blocks
+  - [x] Whole-file hash, distinct from the list of blocks
   - [ ] mtime
   - [ ] permissions/owner/group
 - [x] Validate names are clean
