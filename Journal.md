@@ -18,6 +18,51 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+
+## 2018-01-14
+
+I looked into using [futures-cpupool](https://github.com/alexcrichton/futures-rs) to speed up writes, since they're dominated by compression and hashing, both CPU-heavy. (At some points backups will block for IO, but it seems to be a minority of the time and so perhaps can be ignored for scheduling purposes.)
+
+There's some experimental code in https://github.com/sourcefrog/conserve/commit/b79e7121ba61a4caf3a5e3944bdc9259c9737f47 but I realized it's proably not going to get enough parallelism to be really worthwhile. The files are passed in through the [`WriteTree` trait](https://github.com/sourcefrog/conserve/blob/futures/src/tree.rs#L25) and that's inherently one file at a time.
+
+To really speed up writes, we probably need `copy_tree` to dispatch several files in parallel, through a `Tree` and `WriteTree` trait that's defined in terms of futures?
+
+The other thing that trying this reinforced is that, of course, Rust is careful about what data can be shared or sent between threads, so the objects passed through futures must mostly be `Sync` and/or `Send`. Passing files or other such active or internally mutable objects isn't going to work well.
+
+These marker traits aren't so well documented but are fairly easy to understand if you think about whether the underlying memory could be passed to another thread, or could be accessed by multiple threads concurrently.
+
+Without doing that larger change, we could potentially parallelize storage of multiple blocks within a larger file. That might be a more rare case, and perhaps not a large performance win, but it might also be educational about threadpool concurrency in Rust.
+
+There is a constraint on parallelizing within a file, which is that we store a whole-file hash and this must be calculated serially from the start. Perhaps this could be omitted but it seems useful protection against a bug in how blocks are handled.
+
+So it's possible but it's a bit difficult to understand the error messages here. Perhaps the practical thing is to wait (hah) for [async/await](https://github.com/alexcrichton/futures-await). Also it'll need a larger restructuring to do really well.
+
+
+## 2018-01-13
+
+I got profiling working using Google pprof, per https://github.com/AtheMathmo/cpuprofiler#installation. That shows the majority of time, 69% of the time, is going into blake2b and snappy, which is kind of good in that I'm not wasting time with for example buffer copying, but also bad in that there's no obvious speedups.
+
+`cargo-profiler` and Valgrind seems too broken by https://github.com/kernelmachine/cargo-profiler/issues/32.
+
+There is a blake2 option to use SIMD instructions, but only on nightly Rust, so I'd need to pass that through to a Conserve cargo feature.
+
+I previously made a change to use Rayon to run blake2 hashing in parallel, in the limited case of long files that need to be separately hashed for the file and their blocks. That was a remarkably easy change and when running with it I think I see multiple cpu cores running in parallel, and at least there are multiple threads.
+
+So it seems like the way forward for speed is:
+
+1. Do incremental backups so we just don't have to write as much data!
+
+2. Use Rayon, or maybe `futures-cpupool` to run multiple compression/hashing jobs in parallel. This will get a little more complicated when we want to compress multiple files in parallel, which will give more opportunities for overlapped work, but mean their results need to be joined together to fill the index, before the index itself can be written. It should be interesting.
+
+3. Add a feature, on nightly only, that uses `blake2` SIMD.
+
+We should also be able to readahead and decompress from `StoredFile`.
+
+There's a complication in these which is that naive applications of these will tend to read the whole file into memory, which I don't want. We should read ahead as many blocks as are necessary to get best parallelization, probably `n_cpus`, but no more.
+
+
+
+
 ## 2017-12-23
 
 :santa:
