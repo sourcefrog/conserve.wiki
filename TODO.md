@@ -1,5 +1,10 @@
 # Conserve TODO
 
+## Short-term
+
+- Refactor text formatting into being part of the UI rather than within the CLI?
+- Add a 'high-level' module similar to the CLI, but not coupled to it?
+
 ## CLI and overall user stories
 
 - [x] `conserve init`
@@ -10,6 +15,7 @@
 - [x] `conserve restore ARCHIVE DEST`
   - [x] restore file contents
   - [x] restore symlinks
+- [ ] `conserve measure` -- show size of source, can be used for percent progress
 - [ ] `conserve validate ARCHIVE` -- check internal consistency
 - [ ] `conserve diff ARCHIVE SOURCE` -- see if there are any differences
 - [ ] `conserve help`
@@ -39,7 +45,7 @@
 
 ## Performance
 
-- [x] Faster compression (https://github.com/sourcefrog/conserve/issues/32)
+- [x] Faster compression <https://github.com/sourcefrog/conserve/issues/32>
   - [x] ~~Try switching from Brotli to gzip~~
   - [x] Try Snappy
 - [ ] Use minimal compression on files whose name indicates they're already
