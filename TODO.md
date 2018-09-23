@@ -4,6 +4,14 @@
 
 - Refactor text formatting into being part of the UI rather than within the CLI?
 - Add a 'high-level' module similar to the CLI, but not coupled to it?
+- Warn about ignores that don't start with `/` or a wildcard and so can't
+  match anything?
+
+## Organization
+
+- Change this TODO into a list of things to do to hit particular milestones,
+  plus a backlog of generally-nice things? The thematic structure isn't working
+  so well for me.
 
 ## CLI and overall user stories
 
