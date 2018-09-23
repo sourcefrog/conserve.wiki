@@ -2,7 +2,6 @@
 
 <https://github.com/sourcefrog/conserve/wiki/TODO>
 
-
 ## Short-term UI snags
 
 * `conserve backup -v` and `conserve restore -v`
@@ -14,7 +13,7 @@
 
 * `--ignore .git` should probably ignore that anywhere in the tree. At present
   it'll try and fail to match the whole path. Perhaps this should be the same
-  as gitignore.
+  as gitignore <https://git-scm.com/docs/gitignore>.
 
 ## Next major feature: Incremental backups
 
@@ -151,11 +150,12 @@ Backup with `O_NOATIME`?
 Being unable to set the group or owner should be a problem that's by default
 only a warning.
 
-## Restore
+## Partial restore
 
-* More unit tests for restore.
-* Create necessary parent directories on restore even if not specifically
-  present in backup.
+Restore only a named subdirectory or file.
+
+This should also restore the parent directories with the right permissions, but
+also not complain if they already exist.
 
 ## Split across blocks
 
@@ -174,6 +174,7 @@ only a warning.
 
 ## Testing
 
+* Add more unit tests for restore.
 * Interesting Unicode names? (What's interesting?)
 * Filenames that cause trouble across Windows/Unix.
 * Test performance of block storage by looking at counts: semi-white-box
