@@ -21,6 +21,32 @@ I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
 
+## 2018-09-29
+
+(Santa Monica)
+
+Still proceeding, very intermittently.
+
+### Storage format
+
+On reflection, the degree of duplication that'll come from having a block pool per
+band seems like a bad deal. Probably better to have just one per archive and to
+garbage collect from it carefully.
+
+### Showing filenames as they're copied
+
+I'd also like `conserve backup -v` to print all the names of files being copied.
+This seems to show the current ui object structure isn't quite right.
+
+There is a tangle here of several concerns:
+
+* Capabilities of the terminal/whatever: can it erase output, can it do colors, etc?
+
+* User's preferences to show all filenames or not, show a progress bar or not.
+
+I'd like to leave the door open to later doing a more full-screen curses interface
+or even a web server UI.
+
 ## 2018-01-14
 
 I looked into using [futures-cpupool](https://github.com/alexcrichton/futures-rs) to speed up writes, since they're dominated by compression and hashing, both CPU-heavy. (At some points backups will block for IO, but it seems to be a minority of the time and so perhaps can be ignored for scheduling purposes.)
