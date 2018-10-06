@@ -20,6 +20,19 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2018-10-06
+
+`cargo clippy` now works well, so we don't need the option to build it in
+any more.
+
+I had a go at changing `copy_tree` to be a method on `ReadTree` but it
+seemed to get too complicated to express the various associated types, and
+I couldn't make it work properly.
+
+I added a `-v` option to print filenames; I'm not sure if the Report/UI
+structure is really quite right, but it's perhaps close. I want some kind
+of context object that manages sharing/locking internally, I think.
+
 ## 2018-09-29
 
 🌴
