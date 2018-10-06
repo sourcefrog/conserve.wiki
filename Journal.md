@@ -20,8 +20,9 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
-
 ## 2018-09-29
+
+🌴
 
 (Santa Monica)
 
@@ -65,12 +66,12 @@ There is a constraint on parallelizing within a file, which is that we store a w
 
 So it's possible but it's a bit difficult to understand the error messages here. Perhaps the practical thing is to wait (hah) for [async/await](https://github.com/alexcrichton/futures-await). Also it'll need a larger restructuring to do really well.
 
-
 ## 2018-01-13
 
-I got profiling working using Google pprof, per https://github.com/AtheMathmo/cpuprofiler#installation. That shows the majority of time, 69% of the time, is going into blake2b and snappy, which is kind of good in that I'm not wasting time with for example buffer copying, but also bad in that there's no obvious speedups.
+I got profiling working using Google pprof, per <https://github.com/AtheMathmo/cpuprofiler#installation>. That shows the majority of time, 69% of the time, is going into blake2b and snappy, which is kind of good in that I'm not wasting time with for example buffer copying, but also bad in that there's no obvious speedups.
 
-`cargo-profiler` and Valgrind seems too broken by https://github.com/kernelmachine/cargo-profiler/issues/32.
+`cargo-profiler` and Valgrind seems too broken by
+<https://github.com/kernelmachine/cargo-profiler/issues/32>.
 
 There is a blake2 option to use SIMD instructions, but only on nightly Rust, so I'd need to pass that through to a Conserve cargo feature.
 
@@ -87,9 +88,6 @@ So it seems like the way forward for speed is:
 We should also be able to readahead and decompress from `StoredFile`.
 
 There's a complication in these which is that naive applications of these will tend to read the whole file into memory, which I don't want. We should read ahead as many blocks as are necessary to get best parallelization, probably `n_cpus`, but no more.
-
-
-
 
 ## 2017-12-23
 
