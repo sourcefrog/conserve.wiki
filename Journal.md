@@ -88,7 +88,7 @@ or even a web server UI.
 
 I looked into using [futures-cpupool](https://github.com/alexcrichton/futures-rs) to speed up writes, since they're dominated by compression and hashing, both CPU-heavy. (At some points backups will block for IO, but it seems to be a minority of the time and so perhaps can be ignored for scheduling purposes.)
 
-There's some experimental code in https://github.com/sourcefrog/conserve/commit/b79e7121ba61a4caf3a5e3944bdc9259c9737f47 but I realized it's proably not going to get enough parallelism to be really worthwhile. The files are passed in through the [`WriteTree` trait](https://github.com/sourcefrog/conserve/blob/futures/src/tree.rs#L25) and that's inherently one file at a time.
+There's some experimental code in <https://github.com/sourcefrog/conserve/commit/b79e7121ba61a4caf3a5e3944bdc9259c9737f47> but I realized it's proably not going to get enough parallelism to be really worthwhile. The files are passed in through the [`WriteTree` trait](https://github.com/sourcefrog/conserve/blob/futures/src/tree.rs#L25) and that's inherently one file at a time.
 
 To really speed up writes, we probably need `copy_tree` to dispatch several files in parallel, through a `Tree` and `WriteTree` trait that's defined in terms of futures?
 
@@ -393,7 +393,7 @@ exposed as an option.
 
 It would be interesting to show a histogram of per-file compression ratios.
 
-Let's try Snappy from https://docs.rs/crate/snap/0.2.2:
+Let's try Snappy from <https://docs.rs/crate/snap/0.2.2>:
 
     Stats:
     Counts:
@@ -423,7 +423,7 @@ it's still reduced by a factor of 2x on this tree. I like that speed.
 I'd suspect many backups will have many files that are poorly compressible
 anyhow.
 
-I note from https://docs.rs/snap/0.2.2/snap/struct.Writer.html that their
+I note from <https://docs.rs/snap/0.2.2/snap/struct.Writer.html> that their
 Writer does some buffering already, so we could remove that, and it uses
 the Snappy framing format which we might not want. Doing without them it's even
 a bit faster,
@@ -451,7 +451,6 @@ vs writing direct to the NamedTemporaryFile, but I'll take it.
 
             4.10 real         2.03 user         0.96 sys
 
-
 ## 2016-12-25
 
 :santa: :computer: :christmas_tree:
@@ -464,16 +463,15 @@ I'd kind of like to show the current filename in the progress bar and not
 scroll them all by, as Ninja and Bazel do.  Perhaps that's not the most
 important, but:
 
- - visible performance is sometimes as important as actual
- - transparency is good for debugging
- - knowing what's being backed up is useful
+* visible performance is sometimes as important as actual
+* transparency is good for debugging
+* knowing what's being backed up is useful
 
 Also, turns out that some of the slow performance I saw on Windows 10 was due to
 the Windows Defender anti-virus.  For now, may be easiest to turn that off for
 the archive directory, since it's unlikely to find anything interesting.  That
 was in part due to the progress UI making it very obvious that machine was
 unexpectedly slow.
-
 
 ## 2016-12-17
 
@@ -524,7 +522,6 @@ For the terminal UI, we need one object that synchronizes log messages with
 the progress bar ([#52]).
 
 [#52]: https://github.com/sourcefrog/conserve/issues/52
-
 
 ## 2016-11-27
 
@@ -589,7 +586,6 @@ arithmetic.
 I tried refactoring `Archive::list_bands` into an iterator, but it makes it
 more complicated for no clear benefit, so abandoned this.
 
-
 ## 2016-07-04
 
 Happy birthday, America! 🇺🇸🎆
@@ -612,15 +608,14 @@ Also now have Conserve [storing the data for files](
 though not yet adding them to the index or anything else that would let them
 actually be retrieved.
 
-The `backup.rs` code is [now storing]
-(https://github.com/sourcefrog/conserve/blob/054e999b25763029a3c856dfe3eee47a126cbcdf/src/backup.rs)
+The `backup.rs` code is
+[now storing](https://github.com/sourcefrog/conserve/blob/054e999b25763029a3c856dfe3eee47a126cbcdf/src/backup.rs)
 very approximately what I need, in roughly the right format.  Needs some
 clean up to cope with storing multiple files the right way.
 
 Maybe the command should be restricted to `conserve backup ARCHIVE SOURCE`, and
 if you want to select things inside that source that can be done with
 exclusions. That will make it simpler to get the right ordering.
-
 
 ## 2016-04-26
 
@@ -646,9 +641,9 @@ I realized also that the approach of combining small files into blocks is cause 
 
 **Next:**
 
- * refactor counters
- * start adding an index
- * maybe a `conserve cat-block` command?
+* refactor counters
+* start adding an index
+* maybe a `conserve cat-block` command?
 
 ## 2016-04-16
 
