@@ -20,6 +20,29 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2018-10-07
+
+I tried using macOS *Instruments* to profile Conserve, especially because backups
+seem a bit slower than I would expect, and the time shown in `--stats` doesn't
+add up to the apparent total run time.
+
+[Here are some decent instructions from carols10cents](http://carol-nichols.com/2015/12/09/rust-profiling-on-osx-cpu-time/)
+
+![Heaviest stack trace](screenshot/2018-10-07-profile.png)
+
+It seems faster running there than it does when I run it interactively, so
+I don't know what's going on. Maybe painting the progress bar to the terminal
+is slowing it down. I might add a `--progress=no` option.
+
+I do notice a lot of time spent renaming files, which is perhaps a macOS
+filesystem performance problem. Perhaps it'd be improved by more aggressive
+threading so we can get other work done while it's trying to do the rename.
+I'm somewhat waiting to see the Rust `async/await` thing settle out, and to
+get core formats and structures right, before coming back to that.
+
+The other thing that would help with that is combining small files into larger
+joined-up blocks...
+
 ## 2018-10-06
 
 `cargo clippy` now works well, so we don't need the option to build it in
