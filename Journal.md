@@ -20,6 +20,35 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2018-10-15, New York City
+
+Changing to one BlockDir across the whole archive seems like a good and simple
+improvement, and maybe a really obvious format to use here. Why didn't I use
+it before? I think because I was worried about the speed and safety of
+garbage collection from it, but no I think it's feasible.
+
+It's not exactly the same but I think in bzr I made a mistake in making
+overly pessimistic format assumptions for the sake of supporting direct
+storage on FTP or SFTP, which in the end is not such an amazing format.
+
+I guess having now asserted that gc will not be so hard, perhaps I ought
+to implement it to prove that, or do otherwise.
+
+With this change it seems like efficiency is at the point where it can
+be fairly practically used. I'm not sure incremental indexes are even really
+needed urgently.
+
+Some likely next steps are:
+
+* gc blocks, at least to be sure it can be done
+* more debug commands
+* purge, especially old incomplete versions
+* diff, especially to check whether there were any changes vs source
+* validate/check
+* show archive sizes
+* maybe change to more concise msgpack indexes -- not very urgent but would
+  keep the format stable
+
 ## 2018-10-07
 
 I tried using macOS *Instruments* to profile Conserve, especially because backups
