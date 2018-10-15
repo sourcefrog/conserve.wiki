@@ -5,7 +5,6 @@
 
 Design sketches:
 
- * [Rethinking bands](wiki/Rethinking-bands)
  * [Misc old notes](wiki/old-notes)
  * [Delta compression](wiki/Delta-compression)
  * [Validation](wiki/Validation)
