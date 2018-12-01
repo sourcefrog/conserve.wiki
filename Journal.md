@@ -20,6 +20,91 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2018-11-21, Sunnyvale
+
+### Conserve as learned lessions from bzr
+
+I had a dream that I needed to give an impromptu talk about Python and I
+ended up giving a talk about why to use Rust instead. Although I do think
+there are some areas where Python's a better fit, I probably wouldn't have done
+something similar to bzr in Python.
+
+So what did I learn, from bzr, and what am I learning here?
+
+Performance matters! The approach of getting the right UI first and then
+optimizing the implementation, although it sounds nice, doesn't work, or at
+least I would have had to move on to performance much faster than I did there.
+
+Formats matter! For systems with persistent data, the format can determine
+performance, and once people have data they care about in that format it
+can be hard to shift.
+
+Working to support storage of archives on dumb remote filesystems, with good
+performance, was probably not a smart choice: the feature is sometimes valuable
+to some people, but not that valuable, and it constrains other work. That said,
+I still want to support it in Conserve because I think the cases for writing
+backups directly to cloud storage are pretty strong, and then support for sftp
+is easy enough to also have.
+
+Struggling in Python against errors that show up only in tests, and only in a
+test suite that eventually took some time to run, was really no fun. Once you
+get past a certain (not very large) size, it's so much better to have
+compile time checking. (Python now has pytypes but that seems pretty weak.)
+
+In particular, unicode handling was a bugbear. Duck typing seems like a very
+poor fit for this: in filenames or other input data many of them will be
+able to be treated as ascii but some will not, and you have to exercise the
+non-latin case the right way to test it. Rust's separation between bytes,
+`OsStr`, and String, seems much cleaner.
+
+For that matter it really dates Python that it's using UCS-2
+or UCS-4 internally rather than UTF-8. (It looks like, after
+<https://www.python.org/dev/peps/pep-0393/>, Python can choose at runtime
+which UCS representation to use, but it's never UTF-8,
+although it can also cache a UTF-8 representation. It's rather complex.)
+
+I love how well things can be parallelize in Conserve with Rayon. For
+validation it can saturate a 16-thread machine, and I expect to soon get there
+for the rest of backup and restore.
+
+On today's machines profiling to see where your task is spending time,
+although of course a good idea, might not be the most important question.
+One should also ask: where is it leaving other cores idle?
+
+So this is partly about just having a language without a global interpreter
+lock, that can issue many operations in parallel, but more importantly it's
+about the *fearless* concurrency: having confidence that running these
+operations in parallel will have the correct behavior and not introduce
+subtle bugs. I think in Python, even with no GIL, that would have been harder.
+
+There's something refreshing, too, about building something that doesn't need
+to please anyone else or move quickly. Of course it's good if software be
+useful and address people's needs and be done soon, but it's also good to
+just craft and hone and contemplate this.
+
+Performance is more predictable.
+
+Cross-platform issues are handled at least equally well.
+
+There are some things in Rust where I can't work out how to make the compiler
+accept it - some are running into the lack of non-lexical lifetimes or other
+borrowck restrictions. That didn't exactly happen in Python. Usually there's a
+way to restate it, sometimes a bit longer than ideal, but sometimes really no
+worse.
+
+I think Python probably still wins out when you want just a quick sketch
+of code, and obviously it can directly support a repl. I think Python may
+always be more accessible to people who don't want, in that context, to
+think too hard about what the program's doing or its correctness. I'm not
+sure Python is really any simpler than Rust, but it's more willing to let you
+take your chances with correctness.
+
+Probably, in bzr, we should have moved much earlier and more aggressively to
+having a C++/Python hybrid. I was afraid of the build-chain complexity of doing
+this, but having complicated slow Python was a worse choice. But then, I think
+I'd rather have everything in one language that can get a good mix of safety,
+expressiveness, and performance.
+
 ## 2018-10-15, New York City
 
 Changing to one BlockDir across the whole archive seems like a good and simple
