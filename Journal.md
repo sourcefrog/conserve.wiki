@@ -20,6 +20,58 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2020-01-05
+
+I tried using [indicatif](https://docs.rs/crate/indicatif/0.13.0)
+to avoid maintaining my own progress-bar code but it has
+some drawbacks:
+
+* Can't both draw colored output and progress bars.
+
+* Can't stop it showing decimal sizes(?) which is noisy.
+
+* It [parses the template using regexps on every update](https://github.com/mitsuhiko/indicatif/blob/0e43c201a165f9a5552a89bf94b82fcbdeb0cb9a/src/style.rs#L137)
+  which may not really show up as a problem but seems pretty inefficient.
+
+On the whole I'll reluctantly go back to drawing it myself, but perhaps
+carry across some of the `ui` code refactoring.
+
+My motivation for this was, in part, open bug https://github.com/sourcefrog/conserve/issues/75
+about progress currently not working at all on Windows.
+
+Possibly this is better addressed by switching to
+https://github.com/crossterm-rs/crossterm.
+
+## 2019-11-26
+
+For various reasons there have been long gaps in development. I'd like to do
+better at picking this up and continuing work after a break, with less
+resumption latency. Maybe writing here can keep better momentum.
+
+Perhaps the largest blocker to full use for me is backup speed, and I think a
+big driver of that is repeatedly hashing files that haven't changed since the
+last backup. I want to use the file mtime/ctime to determine that they haven't
+changed since the last run.
+
+This requires traversing the last-stored tree and the source tree in parallel.
+
+One prior refactoring to help with this was to rename `diff` to `merge`, as
+really what it's doing is just joining two tree iterators. Perhaps `join`
+would have been even better.
+
+I'm not sure if this should directly go into `copy_tree` or if this is too
+backup-specific, or would complicate that contract...
+
+I can imagine doing a restore that overwrites an existing tree, or rather
+merges in to it. In that case we'd want to also look at existing files. But
+rather than copying them, we'd want to mark it as unchanged from the
+existing version, which in that case means just doing nothing. So, perhaps
+there should be a way to tell WriteTree to mark a file as unchanged, passing
+the file entry...
+
+Should we provide a basis tree, or should that be part of the WriteTree
+contract?
+
 ## 2018-11-21, Sunnyvale
 
 ### Conserve as learned lessions from bzr
