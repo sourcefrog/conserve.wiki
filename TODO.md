@@ -39,7 +39,7 @@
 
 ## Performance
 
-- [x] Faster compression (https://github.com/sourcefrog/conserve/issues/32)
+- [x] Faster compression <https://github.com/sourcefrog/conserve/issues/32>
   - [x] ~~Try switching from Brotli to gzip~~
   - [x] Try Snappy
 - [ ] Use minimal compression on files whose name indicates they're already
@@ -75,8 +75,8 @@
 
 - [ ] Show compression as eg `2.2x` rather than a percentage?
       May be less ambiguous?
-- [ ] **Fix progress and logging for restore.**
-  - [ ] Make it work the same way for restore as backup: don't rely on any
+- [x] Fix progress and logging for restore.
+  - Make it work the same way for restore as backup: don't rely on any
         backup-specific counters.
 - [x] Turn off when !isatty, maybe using <https://github.com/dtolnay/isatty>.
 - [ ] Show current filename: maybe 2-line output?
@@ -86,7 +86,7 @@
 - [ ] Disable progress for operations like `list-bands` that will use stdout
       for bulk data.
 - [ ] Leave final state on screen at the end.
-- [ ] Just always shows stats with `-v`, without needing `--stats`.
+- [x] Just always shows stats with `-v`, without needing `--stats`.
 - [ ] Include `getrusage` in stats.
 
 ## Problem reporting infrastructure
