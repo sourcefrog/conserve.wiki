@@ -1,3 +1,5 @@
+# Conserve development journal
+
 ## Introduction
 
 I decided I'd write a backup program, because I was frustrated with slow
@@ -17,6 +19,286 @@ programs.
 
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
+
+## 2020-01-05
+
+I tried using [indicatif](https://docs.rs/crate/indicatif/0.13.0)
+to avoid maintaining my own progress-bar code but it has
+some drawbacks:
+
+* Can't both draw colored output and progress bars.
+
+* Can't stop it showing decimal sizes(?) which is noisy.
+
+* It [parses the template using regexps on every update](https://github.com/mitsuhiko/indicatif/blob/0e43c201a165f9a5552a89bf94b82fcbdeb0cb9a/src/style.rs#L137)
+  which may not really show up as a problem but seems pretty inefficient.
+
+On the whole I'll reluctantly go back to drawing it myself, but perhaps
+carry across some of the `ui` code refactoring.
+
+My motivation for this was, in part, open bug https://github.com/sourcefrog/conserve/issues/75
+about progress currently not working at all on Windows.
+
+Possibly this is better addressed by switching to
+https://github.com/crossterm-rs/crossterm.
+
+## 2019-11-26
+
+For various reasons there have been long gaps in development. I'd like to do
+better at picking this up and continuing work after a break, with less
+resumption latency. Maybe writing here can keep better momentum.
+
+Perhaps the largest blocker to full use for me is backup speed, and I think a
+big driver of that is repeatedly hashing files that haven't changed since the
+last backup. I want to use the file mtime/ctime to determine that they haven't
+changed since the last run.
+
+This requires traversing the last-stored tree and the source tree in parallel.
+
+One prior refactoring to help with this was to rename `diff` to `merge`, as
+really what it's doing is just joining two tree iterators. Perhaps `join`
+would have been even better.
+
+I'm not sure if this should directly go into `copy_tree` or if this is too
+backup-specific, or would complicate that contract...
+
+I can imagine doing a restore that overwrites an existing tree, or rather
+merges in to it. In that case we'd want to also look at existing files. But
+rather than copying them, we'd want to mark it as unchanged from the
+existing version, which in that case means just doing nothing. So, perhaps
+there should be a way to tell WriteTree to mark a file as unchanged, passing
+the file entry...
+
+Should we provide a basis tree, or should that be part of the WriteTree
+contract?
+
+## 2018-11-21, Sunnyvale
+
+### Conserve as learned lessions from bzr
+
+I had a dream that I needed to give an impromptu talk about Python and I
+ended up giving a talk about why to use Rust instead. Although I do think
+there are some areas where Python's a better fit, I probably wouldn't have done
+something similar to bzr in Python.
+
+So what did I learn, from bzr, and what am I learning here?
+
+Performance matters! The approach of getting the right UI first and then
+optimizing the implementation, although it sounds nice, doesn't work, or at
+least I would have had to move on to performance much faster than I did there.
+
+Formats matter! For systems with persistent data, the format can determine
+performance, and once people have data they care about in that format it
+can be hard to shift.
+
+Working to support storage of archives on dumb remote filesystems, with good
+performance, was probably not a smart choice: the feature is sometimes valuable
+to some people, but not that valuable, and it constrains other work. That said,
+I still want to support it in Conserve because I think the cases for writing
+backups directly to cloud storage are pretty strong, and then support for sftp
+is easy enough to also have.
+
+Struggling in Python against errors that show up only in tests, and only in a
+test suite that eventually took some time to run, was really no fun. Once you
+get past a certain (not very large) size, it's so much better to have
+compile time checking. (Python now has pytypes but that seems pretty weak.)
+
+In particular, unicode handling was a bugbear. Duck typing seems like a very
+poor fit for this: in filenames or other input data many of them will be
+able to be treated as ascii but some will not, and you have to exercise the
+non-latin case the right way to test it. Rust's separation between bytes,
+`OsStr`, and String, seems much cleaner.
+
+For that matter it really dates Python that it's using UCS-2
+or UCS-4 internally rather than UTF-8. (It looks like, after
+<https://www.python.org/dev/peps/pep-0393/>, Python can choose at runtime
+which UCS representation to use, but it's never UTF-8,
+although it can also cache a UTF-8 representation. It's rather complex.)
+
+I love how well things can be parallelize in Conserve with Rayon. For
+validation it can saturate a 16-thread machine, and I expect to soon get there
+for the rest of backup and restore.
+
+On today's machines profiling to see where your task is spending time,
+although of course a good idea, might not be the most important question.
+One should also ask: where is it leaving other cores idle?
+
+So this is partly about just having a language without a global interpreter
+lock, that can issue many operations in parallel, but more importantly it's
+about the *fearless* concurrency: having confidence that running these
+operations in parallel will have the correct behavior and not introduce
+subtle bugs. I think in Python, even with no GIL, that would have been harder.
+
+There's something refreshing, too, about building something that doesn't need
+to please anyone else or move quickly. Of course it's good if software be
+useful and address people's needs and be done soon, but it's also good to
+just craft and hone and contemplate this.
+
+Performance is more predictable.
+
+Cross-platform issues are handled at least equally well.
+
+There are some things in Rust where I can't work out how to make the compiler
+accept it - some are running into the lack of non-lexical lifetimes or other
+borrowck restrictions. That didn't exactly happen in Python. Usually there's a
+way to restate it, sometimes a bit longer than ideal, but sometimes really no
+worse.
+
+I think Python probably still wins out when you want just a quick sketch
+of code, and obviously it can directly support a repl. I think Python may
+always be more accessible to people who don't want, in that context, to
+think too hard about what the program's doing or its correctness. I'm not
+sure Python is really any simpler than Rust, but it's more willing to let you
+take your chances with correctness.
+
+Probably, in bzr, we should have moved much earlier and more aggressively to
+having a C++/Python hybrid. I was afraid of the build-chain complexity of doing
+this, but having complicated slow Python was a worse choice. But then, I think
+I'd rather have everything in one language that can get a good mix of safety,
+expressiveness, and performance.
+
+## 2018-10-15, New York City
+
+Changing to one BlockDir across the whole archive seems like a good and simple
+improvement, and maybe a really obvious format to use here. Why didn't I use
+it before? I think because I was worried about the speed and safety of
+garbage collection from it, but no I think it's feasible.
+
+It's not exactly the same but I think in bzr I made a mistake in making
+overly pessimistic format assumptions for the sake of supporting direct
+storage on FTP or SFTP, which in the end is not such an amazing format.
+
+I guess having now asserted that gc will not be so hard, perhaps I ought
+to implement it to prove that, or do otherwise.
+
+With this change it seems like efficiency is at the point where it can
+be fairly practically used. I'm not sure incremental indexes are even really
+needed urgently.
+
+Some likely next steps are:
+
+* gc blocks, at least to be sure it can be done
+* more debug commands
+* purge, especially old incomplete versions
+* diff, especially to check whether there were any changes vs source
+* validate/check
+* show archive sizes
+* maybe change to more concise msgpack indexes -- not very urgent but would
+  keep the format stable
+
+## 2018-10-07
+
+I tried using macOS *Instruments* to profile Conserve, especially because backups
+seem a bit slower than I would expect, and the time shown in `--stats` doesn't
+add up to the apparent total run time.
+
+[Here are some decent instructions from carols10cents](http://carol-nichols.com/2015/12/09/rust-profiling-on-osx-cpu-time/)
+
+![Heaviest stack trace](screenshot/2018-10-07-profile.png)
+
+It seems faster running there than it does when I run it interactively, so
+I don't know what's going on. Maybe painting the progress bar to the terminal
+is slowing it down. I might add a `--progress=no` option.
+
+I do notice a lot of time spent renaming files, which is perhaps a macOS
+filesystem performance problem. Perhaps it'd be improved by more aggressive
+threading so we can get other work done while it's trying to do the rename.
+I'm somewhat waiting to see the Rust `async/await` thing settle out, and to
+get core formats and structures right, before coming back to that.
+
+The other thing that would help with that is combining small files into larger
+joined-up blocks...
+
+## 2018-10-06
+
+`cargo clippy` now works well, so we don't need the option to build it in
+any more.
+
+I had a go at changing `copy_tree` to be a method on `ReadTree` but it
+seemed to get too complicated to express the various associated types, and
+I couldn't make it work properly.
+
+I added a `-v` option to print filenames; I'm not sure if the Report/UI
+structure is really quite right, but it's perhaps close. I want some kind
+of context object that manages sharing/locking internally, I think.
+
+## 2018-09-29
+
+🌴
+
+(Santa Monica)
+
+Still proceeding, very intermittently.
+
+### Storage format
+
+On reflection, the degree of duplication that'll come from having a block pool per
+band seems like a bad deal. Probably better to have just one per archive and to
+garbage collect from it carefully.
+
+### Showing filenames as they're copied
+
+I'd also like `conserve backup -v` to print all the names of files being copied.
+This seems to show the current ui object structure isn't quite right.
+
+There is a tangle here of several concerns:
+
+* Capabilities of the terminal/whatever: can it erase output, can it do colors, etc?
+
+* User's preferences to show all filenames or not, show a progress bar or not.
+
+I'd like to leave the door open to later doing a more full-screen curses interface
+or even a web server UI.
+
+## 2018-01-14
+
+I looked into using [futures-cpupool](https://github.com/alexcrichton/futures-rs) to speed up writes, since they're dominated by compression and hashing, both CPU-heavy. (At some points backups will block for IO, but it seems to be a minority of the time and so perhaps can be ignored for scheduling purposes.)
+
+There's some experimental code in <https://github.com/sourcefrog/conserve/commit/b79e7121ba61a4caf3a5e3944bdc9259c9737f47> but I realized it's proably not going to get enough parallelism to be really worthwhile. The files are passed in through the [`WriteTree` trait](https://github.com/sourcefrog/conserve/blob/futures/src/tree.rs#L25) and that's inherently one file at a time.
+
+To really speed up writes, we probably need `copy_tree` to dispatch several files in parallel, through a `Tree` and `WriteTree` trait that's defined in terms of futures?
+
+The other thing that trying this reinforced is that, of course, Rust is careful about what data can be shared or sent between threads, so the objects passed through futures must mostly be `Sync` and/or `Send`. Passing files or other such active or internally mutable objects isn't going to work well.
+
+These marker traits aren't so well documented but are fairly easy to understand if you think about whether the underlying memory could be passed to another thread, or could be accessed by multiple threads concurrently.
+
+Without doing that larger change, we could potentially parallelize storage of multiple blocks within a larger file. That might be a more rare case, and perhaps not a large performance win, but it might also be educational about threadpool concurrency in Rust.
+
+There is a constraint on parallelizing within a file, which is that we store a whole-file hash and this must be calculated serially from the start. Perhaps this could be omitted but it seems useful protection against a bug in how blocks are handled.
+
+So it's possible but it's a bit difficult to understand the error messages here. Perhaps the practical thing is to wait (hah) for [async/await](https://github.com/alexcrichton/futures-await). Also it'll need a larger restructuring to do really well.
+
+## 2018-01-13
+
+I got profiling working using Google pprof, per <https://github.com/AtheMathmo/cpuprofiler#installation>. That shows the majority of time, 69% of the time, is going into blake2b and snappy, which is kind of good in that I'm not wasting time with for example buffer copying, but also bad in that there's no obvious speedups.
+
+`cargo-profiler` and Valgrind seems too broken by
+<https://github.com/kernelmachine/cargo-profiler/issues/32>.
+
+There is a blake2 option to use SIMD instructions, but only on nightly Rust, so I'd need to pass that through to a Conserve cargo feature.
+
+I previously made a change to use Rayon to run blake2 hashing in parallel, in the limited case of long files that need to be separately hashed for the file and their blocks. That was a remarkably easy change and when running with it I think I see multiple cpu cores running in parallel, and at least there are multiple threads.
+
+So it seems like the way forward for speed is:
+
+1. Do incremental backups so we just don't have to write as much data!
+
+2. Use Rayon, or maybe `futures-cpupool` to run multiple compression/hashing jobs in parallel. This will get a little more complicated when we want to compress multiple files in parallel, which will give more opportunities for overlapped work, but mean their results need to be joined together to fill the index, before the index itself can be written. It should be interesting.
+
+3. Add a feature, on nightly only, that uses `blake2` SIMD.
+
+We should also be able to readahead and decompress from `StoredFile`.
+
+There's a complication in these which is that naive applications of these will tend to read the whole file into memory, which I don't want. We should read ahead as many blocks as are necessary to get best parallelization, probably `n_cpus`, but no more.
+
+## 2017-12-23
+
+:santa:
+
+I added a `StoredFile` and `StoredTree` that abstract a bit from code such as
+`restore` exactly how files are stored across blocks etc. This is intended as
+a foundation for splitting files across multiple blocks and for incremental
+backups.
 
 ## 2017-09-30
 
@@ -277,7 +559,7 @@ exposed as an option.
 
 It would be interesting to show a histogram of per-file compression ratios.
 
-Let's try Snappy from https://docs.rs/crate/snap/0.2.2:
+Let's try Snappy from <https://docs.rs/crate/snap/0.2.2>:
 
     Stats:
     Counts:
@@ -307,7 +589,7 @@ it's still reduced by a factor of 2x on this tree. I like that speed.
 I'd suspect many backups will have many files that are poorly compressible
 anyhow.
 
-I note from https://docs.rs/snap/0.2.2/snap/struct.Writer.html that their
+I note from <https://docs.rs/snap/0.2.2/snap/struct.Writer.html> that their
 Writer does some buffering already, so we could remove that, and it uses
 the Snappy framing format which we might not want. Doing without them it's even
 a bit faster,
@@ -335,7 +617,6 @@ vs writing direct to the NamedTemporaryFile, but I'll take it.
 
             4.10 real         2.03 user         0.96 sys
 
-
 ## 2016-12-25
 
 :santa: :computer: :christmas_tree:
@@ -348,16 +629,15 @@ I'd kind of like to show the current filename in the progress bar and not
 scroll them all by, as Ninja and Bazel do.  Perhaps that's not the most
 important, but:
 
- - visible performance is sometimes as important as actual
- - transparency is good for debugging
- - knowing what's being backed up is useful
+* visible performance is sometimes as important as actual
+* transparency is good for debugging
+* knowing what's being backed up is useful
 
 Also, turns out that some of the slow performance I saw on Windows 10 was due to
 the Windows Defender anti-virus.  For now, may be easiest to turn that off for
 the archive directory, since it's unlikely to find anything interesting.  That
 was in part due to the progress UI making it very obvious that machine was
 unexpectedly slow.
-
 
 ## 2016-12-17
 
@@ -408,7 +688,6 @@ For the terminal UI, we need one object that synchronizes log messages with
 the progress bar ([#52]).
 
 [#52]: https://github.com/sourcefrog/conserve/issues/52
-
 
 ## 2016-11-27
 
@@ -473,7 +752,6 @@ arithmetic.
 I tried refactoring `Archive::list_bands` into an iterator, but it makes it
 more complicated for no clear benefit, so abandoned this.
 
-
 ## 2016-07-04
 
 Happy birthday, America! 🇺🇸🎆
@@ -496,15 +774,14 @@ Also now have Conserve [storing the data for files](
 though not yet adding them to the index or anything else that would let them
 actually be retrieved.
 
-The `backup.rs` code is [now storing]
-(https://github.com/sourcefrog/conserve/blob/054e999b25763029a3c856dfe3eee47a126cbcdf/src/backup.rs)
+The `backup.rs` code is
+[now storing](https://github.com/sourcefrog/conserve/blob/054e999b25763029a3c856dfe3eee47a126cbcdf/src/backup.rs)
 very approximately what I need, in roughly the right format.  Needs some
 clean up to cope with storing multiple files the right way.
 
 Maybe the command should be restricted to `conserve backup ARCHIVE SOURCE`, and
 if you want to select things inside that source that can be done with
 exclusions. That will make it simpler to get the right ordering.
-
 
 ## 2016-04-26
 
@@ -530,9 +807,9 @@ I realized also that the approach of combining small files into blocks is cause 
 
 **Next:**
 
- * refactor counters
- * start adding an index
- * maybe a `conserve cat-block` command?
+* refactor counters
+* start adding an index
+* maybe a `conserve cat-block` command?
 
 ## 2016-04-16
 
