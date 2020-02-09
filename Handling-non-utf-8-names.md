@@ -4,11 +4,11 @@ By convention, they are normally UTF-8. (Or at least some well defined encoding 
 
 Rust handles this using the `OSString` API which avoids implicit conversations. But the application still needs to say how it wants to convert.
 
-Why even bother?
+## Why even bother?
 
 * Some users (although not me) may have extensive filesystems intentionally stored in a national encoding
-* Some filesystems may accidentally have a few anomalous files, perhaps from old data or perhaps filesystem test cases
-* It's nice to handle every case that can occur, although the complexity introduced needs to be weighed against the real world value
+* Some filesystems may accidentally have a few anomalous files, perhaps from old data or perhaps filesystem test cases. But, probably those users would be better advised to just fix the files using something like `convmv`, since many other tools, even `ls`, will have trouble.
+* If it can be done at reasonable cost (of complexity, effort, bugs) then it's nice to support everything the underlying OS supports. But, this is arguably a historic accident in the underlying OS, forbidden on osx, and softly deprecated on Linux.
 
 In some cases the user will know what the encoding is and in some cases perhaps not.
 
@@ -21,9 +21,9 @@ Conserve internal filenames are Unicode and this seems right:
 * Can serialize into UTF-8 json
 * Localize handling of other encodings near the boundary
 
-Options:
+## Options
 
-1. Just skip these files. 0.6.2, at least, does this. They're rare, and becoming rarer. 
+1. Just skip these files. 0.6.2, at least, does this. They're rare, and becoming rarer. It's probably the right answer.
 
 2. Lossy conversion to placeholder characters. The data is accessible. Might make the filenames not unique. 
 
