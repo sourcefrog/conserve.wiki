@@ -2,10 +2,18 @@
 
  * [Development journal](wiki/Journal)
  * [Conserve compared to other backup systems](wiki/Compared-to-others)
- * [Development ideas](wiki/Ideas)
 
-Design sketches:
+Design ideas:
+
+ * [More development ideas](wiki/Ideas)
+ * [Handling non-UTF-8 filenames](wiki/Handling-non-utf-8-names.md)
+
+## Design sketches
+
+These may be partly obsolete or inconsistent with what is now implemented.
 
  * [Misc old notes](wiki/old-notes)
  * [Delta compression](wiki/Delta-compression)
  * [Validation](wiki/Validation)
+ * [Scalability](wiki/Scalability)
+ * [Restore scenarios](wiki/Restore-scenarios)
