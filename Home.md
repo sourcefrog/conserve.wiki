@@ -2,6 +2,7 @@
 
  * [Development journal](wiki/Journal)
  * [Conserve compared to other backup systems](wiki/Compared-to-others)
+ * [Development ideas](wiki/Ideas)
 
 Design sketches:
 
