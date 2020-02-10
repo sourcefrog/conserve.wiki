@@ -3,10 +3,11 @@
  * [Development journal](wiki/Journal)
  * [Conserve compared to other backup systems](wiki/Compared-to-others)
 
-Design ideas:
+## Design ideas
 
  * [More development ideas](wiki/Ideas)
  * [Handling non-UTF-8 filenames](wiki/Handling-non-utf-8-names.md)
+ * [Deletion](wiki/Deletion)
 
 ## Design sketches
 
