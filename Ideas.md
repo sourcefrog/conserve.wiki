@@ -1,7 +1,5 @@
-# Conserve development ideas
-
-(This doc contains things that are too vague or too early to be in
-the issue tracker, or broader dicsussion of things that are there.)
+(This doc contains things that are too vague or too early to be in the issue
+tracker, or broader dicsussion of things that are there.)
 
 ## Plain text progress
 
@@ -12,9 +10,8 @@ visible.
 
 ## Speed up check for existing blocks
 
-Incremental backup checks that referenced blocks are present,
-which is a good idea but seems to spend a lot of time in stat
-calls.
+Incremental backup checks that referenced blocks are present, which is a good
+idea but seems to spend a lot of time in stat calls.
 
 ## Readahead
 
@@ -26,16 +23,6 @@ I think we could have a generic `ReadAheadIterator` that takes an iterator that
 is `Send` or similar, and returns items that are `Send`. Then just push them
 into a synchronous channel of given capacity.
 
-## gc
-
-Read all blocks that are present. Read all blocks that are referenced.
-Delete blocks that aren't referenced.
-
-Doing it in this order should be safe even if new index hunks are being
-written in parallel (although I still wouldn't recommend it.)
-
-However, we should rarely have unreferenced blocks: the most plausible case is
-due to an interrupted backup. So, deleting them is perhaps not very important.
 
 ## Delta indexes
 
@@ -122,38 +109,6 @@ Clean message, and test for it, when the archive directory just doesn't exist.
 
 * Report warnings by failures/errors that are passed to the UI rather than
   returned.
-
-## Semi-incremental backups
-
-Write a full index, but look at the previous index to get hints for the hashes of
-files, or where they're stored.
-
-Two variants:
-
-* If the file metadata is unchanged, assume the hash and addresses are unchanged.
-  Just copy the index entry from the previous index.
-
-* Do hash the new file, even if the mtime hasn't changed. If the hash is the same,
-  copy the addresses. This'll be a bit more efficient in at least two cases:
-
-  * A small file was combined into a block: we can reference the old one even if
-    the exact combination would be different.
-
-  * For a large file we avoid also hashing every block.
-
-## Purge old versions
-
-Pretty easy, just delete the subdirectory. Does require checking there are no
-children - or optionally delete all the children.
-
-1. Delete incomplete old versions.
-
-1. Delete specifically named old versions.
-
-## Auto-prune according to some retention policy
-
-How is the policy defined? Maximum age (per level?) Maximum number of versions
-per level? Remove excessively frequent backups?
 
 ## Diff backup against source
 
@@ -413,16 +368,6 @@ a trailing short block, which is perhaps not a negligible case.
 
 - Exclude files from future backups but don't mark them as deleted
 
-- Eventually, rdiff compression only on large files
-
-- Prioritize some important files, rather than working in filesystem
-  order?  Or maybe have a top tier that's masked to include only some
-  important files.
-
-- Stage blocks to go to the server locally; pipeline uploads.  Eventually,
-  completely pipelined everything: write all backups to local disk (if you
-  have space and configure it that way) and then move them up to the cloud
-  in the background.
 
 ## UI
 
