@@ -6,8 +6,9 @@
 ## Design ideas
 
  * [More development ideas](wiki/Ideas)
- * [Handling non-UTF-8 filenames](wiki/Handling-non-utf-8-names.md)
+ * [Handling non-UTF-8 filenames](wiki/Handling-non-utf-8-names)
  * [Deletion](wiki/Deletion)
+ * [Progress and UI](wiki/Progress-and-ui)
 
 ## Design sketches
 
