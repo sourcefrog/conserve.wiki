@@ -52,7 +52,8 @@ The proposal for replacing tar with a more block-oriented format is not dissimil
 
 ## Obnam
 
-obnam format too complex? Otherwise looks pretty good.
+* obnam format too complex? Otherwise looks pretty good.
+* project was retired in 2017 https://blog.liw.fi/posts/2017/08/13/retiring_obnam/ 
 
 **TODO: More details.**
 
