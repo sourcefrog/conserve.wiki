@@ -9,6 +9,8 @@ release every month that there has been significant development.
 
 ## Diff
 
+#21
+
 `diff` output should list only files that are actually different.
 
 Design a text output format that concisely describes the changes. Perhaps `+`,
@@ -54,7 +56,7 @@ although they will create new bands that can't be read by old versions.
   Last time I tried this the results were actually not so impressive, but we
   could try again.
 
-## Tiny files inline
+## Tiny files inline (#154)
 
 - Store tiny files in the index rather than in blocks. For tiny files (for
   example 10 bytes) it's actually smaller to store the content than a reference
@@ -76,13 +78,7 @@ although they will create new bands that can't be read by old versions.
 
 - Restore mtimes
 
-## Performance
-
-- Reading, hashing, and compressing non-small files within a group can be
-  parallelized.
-
-- Reading non-small files in to memory can be parallelized. Hashing and
-  compressing them still needs to be serial, but that should be much cheaper.
+## In-memory cache of blockdir info
 
 - In some cases backups spend a lot of time in `stat` on the blockdir. This
   could be helped by keeping an in-memory cache of which blocks and block prefix
@@ -226,6 +222,15 @@ only a warning.
 - Resume from that filename
 
 ## Parallelism
+
+- Reading, hashing, and compressing non-small files within a group can be
+  parallelized.
+
+- Reading non-small files in to memory can be parallelized. Hashing and
+  compressing them still needs to be serial, but that should be much cheaper.
+
+- [ ] Parallelize finding referenced blocks from existing indexes, for
+      validation and gc. (#152)
 
 Both reading and writing do a lot of CPU-intensive hashing and de/compression,
 and are fairly easy to parallel.
