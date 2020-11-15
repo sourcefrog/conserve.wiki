@@ -9,7 +9,7 @@ release every month that there has been significant development.
 
 ## Diff
 
-#21
+https://github.com/sourcefrog/conserve/issues/21
 
 `diff` output should list only files that are actually different.
 
@@ -56,7 +56,9 @@ although they will create new bands that can't be read by old versions.
   Last time I tried this the results were actually not so impressive, but we
   could try again.
 
-## Tiny files inline (#154)
+## Tiny files inline
+
+https://github.com/sourcefrog/conserve/issues/154
 
 - Store tiny files in the index rather than in blocks. For tiny files (for
   example 10 bytes) it's actually smaller to store the content than a reference
@@ -230,7 +232,7 @@ only a warning.
   compressing them still needs to be serial, but that should be much cheaper.
 
 - [ ] Parallelize finding referenced blocks from existing indexes, for
-      validation and gc. (#152)
+      validation and gc. (https://github.com/sourcefrog/conserve/issues/152)
 
 Both reading and writing do a lot of CPU-intensive hashing and de/compression,
 and are fairly easy to parallel.
