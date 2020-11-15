@@ -1,4 +1,4 @@
-As of 0.6.2, Conserve never deletes data from the archive.
+**As of 0.6.8, Conserve deletes data basically as described below.**
 
 This is a good place to start, but users might want to delete data for any of
 several reasons:
@@ -17,11 +17,11 @@ several reasons:
 
 ## Delete unreferenced blocks
 
-Read all blocks that are present. Read all blocks that are referenced.
-Delete blocks that aren't referenced.
+Read all blocks that are present. Read all blocks that are referenced. Delete
+blocks that aren't referenced.
 
-Doing it in this order should be safe even if new index hunks are being
-written in parallel (although I still wouldn't recommend it.)
+Doing it in this order should be safe even if new index hunks are being written
+in parallel (although I still wouldn't recommend it.)
 
 However, we should rarely have unreferenced blocks: the most plausible case is
 due to an interrupted backup. So, deleting them is perhaps not very important.
