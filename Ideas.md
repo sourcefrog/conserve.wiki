@@ -1,4 +1,4 @@
-# Conserve Design Ideas
+# Conserve Design/Feature Ideas
 
 The features below are classified by themes in only rough priority order.
 
@@ -92,9 +92,9 @@ When reading from either a local tree or a stored index, we could read-ahead to
 overlap IO, decompression, and deserialization. (This isn't obviously a big
 performance driver at the moment, though.)
 
-I think we could have a generic `ReadAheadIterator` that takes an iterator that
-is `Send` or similar, and returns items that are `Send`. Then just push them
-into a synchronous channel of given capacity.
+I have a generic `ReadeaheadIterator` in https://github.com/sourcefrog/ that
+should be able to be inserted between otherwise-sequential code, as long as the
+items are `Send` and have the right lifetime.
 
 ## Delta indexes
 
@@ -122,7 +122,7 @@ index. One possibility is to look at the length of the previous delta index: if
 it's getting too long (perhaps 1/4 of the full index?) then just store a full
 index.
 
-## Validate
+## More validation
 
 Validation checks some invariants of the format, to catch either bugs or issues
 originating in the environment, like disk corruption.
@@ -256,25 +256,6 @@ I do want to also combine small blocks together, which means the index entry
 isn't available immediately after the file is written in, only when the chunk is
 complete. This could potentially be on a per-thread basis.
 
-## Backup multiple source directories
-
-It seems like `conserve backup ARCHIVE ~/src/conserve ~/src/conserve.wiki` ought
-to work, and create a similar result to as if we backed up `~/src` containing
-only those two subdirectories.
-
-However this introduces several hairier cases:
-
-- What if they're not in the same parent directory?
-- What if some have the same last name component?
-
-Perhaps this is best considered as sugar for: backup the tree starting at their
-common ancestor, but exclude everything other than the named directories.
-
-Doing so would mean that adding another directory with a different common
-ancestor, would case everything to move.
-
-Perhaps there should be an option for the base directory.
-
 ## Security
 
 - Salt the hashes to avoid DoS collision attacks, and to enable encryption.
@@ -284,7 +265,11 @@ Perhaps there should be an option for the base directory.
 
 ## Remote storage
 
-Perhaps do SFTP first.
+Perhaps do SFTP first. <https://github.com/sourcefrog/conserve/issues/83>
+
+## Replicate from one archive to another
+
+<https://github.com/sourcefrog/conserve/issues/122>
 
 - `conserve replicate` to copy bands from an archive without changing the
   content?
@@ -337,12 +322,3 @@ We could say the total size of all blocks referenced by that version.
 
 Perhaps it'd be good to say how many blocks are used by that version and not any
 newer version.
-
-## Incremental indexes
-
-1. An index concept of a whiteout.
-
-1. A tree reader that reads several indexes in parallel and merges them.
-
-1. A tree writer that notices only the differences versus the parent tree, and
-   records them, including whiteouts.
