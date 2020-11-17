@@ -163,6 +163,10 @@ Reading all the blocks can take a while on slow storage. It may be useful to
 assume they're all valid (and long enough) and just check the indexes are well
 structured and all the referenced blocks exist.
 
+## Maybe switch from Clap/Structopt to Gumdrop?
+
+The Clap API is not ideal and maybe it causes a lot of build-time bloat?
+
 ## More validation
 
 Validation checks some invariants of the format, to catch either bugs or issues
