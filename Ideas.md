@@ -41,6 +41,15 @@ Perhaps run a named command (like `diff`) on files that differ.
 These changes should be possible without making a new major archive format,
 although they will create new bands that can't be read by old versions.
 
+- Try using Rust Prost to write out protobufs.
+
+  - If done using derivation the buigd process should still be reasonably clean.
+
+  - Allows storing small files inline as bytes.
+
+  - Consider also dictionary-compressing hashes within each index hunk rather
+    that relying on byte compression to do this.
+
 - Change index hunks from json to CBOR. This will allow storing tiny files
   inline in the index, and should make the uncompressed form smaller: in
   particular block references can be binary rather than hex, so will be half the
@@ -92,9 +101,10 @@ When reading from either a local tree or a stored index, we could read-ahead to
 overlap IO, decompression, and deserialization. (This isn't obviously a big
 performance driver at the moment, though.)
 
-I have a generic `ReadaheadIterator` in https://github.com/sourcefrog/readahead-iterator that
-should be able to be inserted between otherwise-sequential code, as long as the
-items are `Send` and have the right lifetime.
+I have a generic `ReadaheadIterator` in
+https://github.com/sourcefrog/readahead-iterator that should be able to be
+inserted between otherwise-sequential code, as long as the items are `Send` and
+have the right lifetime.
 
 ## Delta indexes
 
@@ -162,7 +172,7 @@ Should report on (and gc could clean up) any old leftover tmp files.
 
 ## Better ignore patterns
 
-- `--ignore .git` should probably ignore that anywhere in the tree. At present
+- `--ignore *.o` should probably ignore that anywhere in the tree. At present
   it'll try and fail to match the whole path.
 
   Perhaps this should be the same as gitignore
@@ -170,6 +180,8 @@ Should report on (and gc could clean up) any old leftover tmp files.
 
   This might require a change from <https://docs.rs/globset/0.4.2/globset/> that
   we use at present.
+
+- Auto ignore `CACHEDIR.TAG` directories using the Rust library to match them.
 
 ## Built-in profiling?
 
@@ -284,7 +296,8 @@ Perhaps do SFTP first. <https://github.com/sourcefrog/conserve/issues/83>
 
 * How can we avoid every user needing to manually configure what to exclude?
 
-* Exclude files from future backups but don't mark them as deleted. In other words, a pattern which will be assumed to be unchanged. (Is it useful?)
+* Exclude files from future backups but don't mark them as deleted. In other
+  words, a pattern which will be assumed to be unchanged. (Is it useful?)
 
 ## Measuring archive space usage
 
