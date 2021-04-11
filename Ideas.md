@@ -36,6 +36,8 @@ changes in the source:
 
 Perhaps run a named command (like `diff`) on files that differ.
 
+## Try switching from structopt to Gumdrop for arg parsing
+
 ## Index format
 
 These changes should be possible without making a new major archive format,
@@ -50,10 +52,10 @@ although they will create new bands that can't be read by old versions.
   - Consider also dictionary-compressing hashes within each index hunk rather
     that relying on byte compression to do this.
 
-- Change index hunks from json to CBOR. This will allow storing tiny files
-  inline in the index, and should make the uncompressed form smaller: in
-  particular block references can be binary rather than hex, so will be half the
-  size.
+- Alternatively, try CBOR, but it's probably less efficient that binary proto.
+  This will allow storing tiny files inline in the index, and should make the
+  uncompressed form smaller: in particular block references can be binary rather
+  than hex, so will be half the size.
 
   - Measure the size and time impact of this change.
 
@@ -77,7 +79,9 @@ https://github.com/sourcefrog/conserve/issues/154
 
 ## Store and restore more metadata
 
-- Store permissions and ownership.
+- Store permissions
+
+- Store and restore ownership.
 
   - In many cases the ownership will be all the same. Perhaps it can be omitted
     from the index.
@@ -85,9 +89,10 @@ https://github.com/sourcefrog/conserve/issues/154
   - Perhaps there should be an option to request storing ownership: for many
     cases it doesn't matter so much.
 
-- Restore permissions and ownership
+Being unable to set the group or owner should be a problem that's by default
+only a warning.
 
-- Restore mtimes
+## Backup with `O_NOATIME`?
 
 ## In-memory cache of blockdir info
 
@@ -189,17 +194,6 @@ Should report on (and gc could clean up) any old leftover tmp files.
   useful if the compression/hashing/etc is very tightly interleaved? But we can
   still try.)
 
-## Store/restore metadata
-
-- mtime
-- x-bit
-- permissions, owner, group - maybe shouldn't be on by default?
-
-Backup with `O_NOATIME`?
-
-Being unable to set the group or owner should be a problem that's by default
-only a warning.
-
 ## Robustness
 
 - Test handling of various broken archives - perhaps needs some scripts or
@@ -278,6 +272,7 @@ complete. This could potentially be on a per-thread basis.
 ## Remote storage
 
 Perhaps do SFTP first. <https://github.com/sourcefrog/conserve/issues/83>
+However at least on Linux, SFTP can be done pretty well by sshfs.
 
 ## Replicate from one archive to another
 
