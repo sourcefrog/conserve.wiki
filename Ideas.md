@@ -100,6 +100,22 @@ only a warning.
   could be helped by keeping an in-memory cache of which blocks and block prefix
   subdirs are present.
 
+## Avoid re-reading block data
+
+During restore we will read data from combined blocks multiple times, and at the
+moment they're read and decompressed each time. This is pretty inefficient.
+
+One way to help is to keep a cache, maybe an adaptive replacement cache, of data
+blocks in memory and read out from that.
+
+Also, we could look ahead through the index hunk and see all the blocks that are
+needed for the files that are to be restored. We don't need to be "surprised" to
+see something is needed again when we can see arbitrarily far forward which ones
+will be needed. Perhaps this can turn into cache hints.
+
+In both of these there needs to be some reasonable cap, either fixed size or
+perhaps a fraction of system memory.
+
 ## Readahead
 
 When reading from either a local tree or a stored index, we could read-ahead to
@@ -261,6 +277,25 @@ It seems like it'll fit naturally on Rayon, which is great.
 I do want to also combine small blocks together, which means the index entry
 isn't available immediately after the file is written in, only when the chunk is
 complete. This could potentially be on a per-thread basis.
+
+## Draw progress bars from a thread
+
+At the moment every new information is passed to the progress bar, we look at
+whether it was repainted recently, and if not, redraw it.
+
+If there is a burst of updates and then a pause, this can leave the terminal
+showing an update that was not the last one, and that doesn't reflect where the
+process is up to.
+
+We could instead have a thread that repaints every 500ms, and calls from the
+work threads only update the state.
+
+This would also avoid contention of worker threads on the pb mutex: painting to
+the terminal is potentially somewhat slow.
+
+Or, alternatively, try to make sure that there just are frequent updates, and so
+frequent opportunities to repaint. In particular we could emit ticks while
+processing blocks within a large file.
 
 ## Security
 
