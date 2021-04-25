@@ -98,9 +98,11 @@ only a warning.
 
 ## In-memory cache of blockdir info
 
-- In some cases backups spend a lot of time in `stat` on the blockdir. This
-  could be helped by keeping an in-memory cache of which blocks and block prefix
-  subdirs are present.
+https://github.com/sourcefrog/conserve/issues/106
+
+In some cases backups spend a lot of time in `stat` on the blockdir. This could
+be helped by keeping an in-memory cache of which blocks and block prefix subdirs
+are present.
 
 ## Avoid re-reading block data
 
@@ -154,6 +156,12 @@ It seems like we'd need some heuristic for when to make a delta rather than full
 index. One possibility is to look at the length of the previous delta index: if
 it's getting too long (perhaps 1/4 of the full index?) then just store a full
 index.
+
+## Option for quick validation that skips checking block hashes
+
+Reading all the blocks can take a while on slow storage. It may be useful to
+assume they're all valid (and long enough) and just check the indexes are well
+structured and all the referenced blocks exist.
 
 ## More validation
 
