@@ -48,6 +48,11 @@ presentation to the user are another aspect in which backup and restore are not
 really the same.
 (https://github.com/sourcefrog/conserve/commit/f25bb9d4f54276473708106a6e2521a5d827ddcb)
 
+Also, after some refactoring to make it threadsafe, I got threaded readahead
+going in diff, and it should be generally applicable. That's really satisfying
+Rust.
+(https://github.com/sourcefrog/conserve/commit/456efe366fc72ac6421b2e6ee40afa99384713a4)
+
 ## 2020-01-05
 
 I tried using [indicatif](https://docs.rs/crate/indicatif/0.13.0)
