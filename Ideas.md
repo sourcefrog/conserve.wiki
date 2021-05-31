@@ -36,8 +36,6 @@ changes in the source:
 
 Perhaps run a named command (like `diff`) on files that differ.
 
-## Try switching from structopt to Gumdrop for arg parsing
-
 ## Index format
 
 These changes should be possible without making a new major archive format,
@@ -267,8 +265,7 @@ Should report on (and gc could clean up) any old leftover tmp files.
 - Reading non-small files in to memory can be parallelized. Hashing and
   compressing them still needs to be serial, but that should be much cheaper.
 
-- [ ] Parallelize finding referenced blocks from existing indexes, for
-      validation and gc. (https://github.com/sourcefrog/conserve/issues/152)
+- Parallelize finding referenced blocks across all the hunks of a band.
 
 Both reading and writing do a lot of CPU-intensive hashing and de/compression,
 and are fairly easy to parallel.
