@@ -65,8 +65,6 @@ although they will create new bands that can't be read by old versions.
   Last time I tried this the results were actually not so impressive, but we
   could try again.
 
-## `--exclude-from`
-
 ## Tiny files inline
 
 https://github.com/sourcefrog/conserve/issues/154
