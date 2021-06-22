@@ -9,21 +9,6 @@ release every month that there has been significant development.
 
 ## Diff
 
-https://github.com/sourcefrog/conserve/issues/21
-
-`diff` output should list only files that are actually different.
-
-Design a text output format that concisely describes the changes. Perhaps `+`,
-`-`, `*` for added, deleted, modified.
-
-It'd be really nice to account for which changes might have been due to later
-changes in the source:
-
-- Files are different and the file in the source is newer.
-
-- File is missing from the source and potentially deleted since the backup was
-  created.
-
 Perhaps run a named command (like `diff`) on files that differ.
 
 It'd be really nice to account for which changes might have been due to later
@@ -33,8 +18,6 @@ changes in the source:
 
 - File is missing from the source and potentially deleted since the backup was
   created.
-
-Perhaps run a named command (like `diff`) on files that differ.
 
 ## Index format
 
@@ -116,17 +99,6 @@ will be needed. Perhaps this can turn into cache hints.
 In both of these there needs to be some reasonable cap, either fixed size or
 perhaps a fraction of system memory.
 
-## Readahead
-
-When reading from either a local tree or a stored index, we could read-ahead to
-overlap IO, decompression, and deserialization. (This isn't obviously a big
-performance driver at the moment, though.)
-
-I have a generic `ReadaheadIterator` in
-https://github.com/sourcefrog/readahead-iterator that should be able to be
-inserted between otherwise-sequential code, as long as the items are `Send` and
-have the right lifetime.
-
 ## Delta indexes
 
 Incremental backups still write a full copy of the index, listing all the
@@ -152,16 +124,6 @@ It seems like we'd need some heuristic for when to make a delta rather than full
 index. One possibility is to look at the length of the previous delta index: if
 it's getting too long (perhaps 1/4 of the full index?) then just store a full
 index.
-
-## Option for quick validation that skips checking block hashes
-
-Reading all the blocks can take a while on slow storage. It may be useful to
-assume they're all valid (and long enough) and just check the indexes are well
-structured and all the referenced blocks exist.
-
-## Maybe switch from Clap/Structopt to Gumdrop?
-
-The Clap API is not ideal and maybe it causes a lot of build-time bloat?
 
 ## More validation
 
@@ -202,15 +164,6 @@ How much is this similar to just doing a restore and throwing away the results?
 Should report on (and gc could clean up) any old leftover tmp files.
 
 ## Better ignore patterns
-
-- `--ignore *.o` should probably ignore that anywhere in the tree. At present
-  it'll try and fail to match the whole path.
-
-  Perhaps this should be the same as gitignore
-  <https://git-scm.com/docs/gitignore>.
-
-  This might require a change from <https://docs.rs/globset/0.4.2/globset/> that
-  we use at present.
 
 - Auto ignore `CACHEDIR.TAG` directories using the Rust library to match them.
 
