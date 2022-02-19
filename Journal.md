@@ -20,6 +20,39 @@ programs.
 I decided to write a journal about development, as a record and to
 enhance the reflective process.
 
+## 2021-04-25, Anzac Day
+
+Finally we have a useful `conserve diff`, although more could still be added to
+it. In particular it reports whether file mtimes/sizes are the same, which is
+cheap but only approximately true. We might be interested whether the content
+changed even if the mtime is the same, or the opposite.
+(https://github.com/sourcefrog/conserve/commit/18ed848e375eb368efb3e0a965152b940d2acccf)
+
+I got annoyed that tests for large files are slow, especially in debug builds.
+Some of it was due to building a long string for the content of the file. Also,
+there were two very similar tests for writing large files and we really only
+need one.
+(https://github.com/sourcefrog/conserve/commit/e94ef581fac0f5f0fd2e5a9a80a78e32c4d172c5)
+
+Previously I had a `WriteTree`, `CopyTree` abstraction, with the idea of
+implementing them on both live trees (for restore) and archives (for backup).
+However it doesn't seem to fit very well, especially as I tried to make both
+operations faster and more parallelized. The performance characteristics of the
+two are different enough that an abstraction over them may not perform well, or
+at least it will need to be more subtle than I had here. Also, there are only
+two implementations, and we don't expect to remix them very much, so perhaps the
+abstraction was not really worthwhile. 
+
+This also allows removing the overly generic `CopyStats`: stats and their
+presentation to the user are another aspect in which backup and restore are not
+really the same.
+(https://github.com/sourcefrog/conserve/commit/f25bb9d4f54276473708106a6e2521a5d827ddcb)
+
+Also, after some refactoring to make it threadsafe, I got threaded readahead
+going in diff, and it should be generally applicable. That's really satisfying
+Rust.
+(https://github.com/sourcefrog/conserve/commit/456efe366fc72ac6421b2e6ee40afa99384713a4)
+
 ## 2020-01-05
 
 I tried using [indicatif](https://docs.rs/crate/indicatif/0.13.0)
