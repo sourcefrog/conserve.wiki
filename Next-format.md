@@ -26,7 +26,7 @@ Then, we could just somehow reference a whole hunk of the basis index from an ea
 
 How do we represent that indexing? We could have a specific index entry that means "unchanged from backup _b_, hunk _h_." Another approach would be to store the index hunks as blobs, too.
 
-The overall index file would be an ordered list of hash-addressed index hunks.
+The overall index file would be an ordered list of hash-addressed index hunks. The index could also include the first a-path in each hunk, making it a kind of single-level B-Tree, and giving faster random access to any subdirectory!
 
 One important goal for Conserve is that interrupted backups are still readable: up to the point they completed, and then falling back to the previous backup (if there is one). (This is a reason why the index cannot be a simple Merkle tree, because then the top node wouldn't be written until the whole backup is complete.) But this could be seen as a kind of "Merkle forest": the backup metadata (indexed by backup number) points to a list of hunks (by hash), each of which points to some file content (by hash).
 
