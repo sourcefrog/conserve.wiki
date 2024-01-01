@@ -1,3 +1,7 @@
+**This page contains rough notes and thoughts; some are implemented, some are unimplemented, and some are obsolete**
+
+----
+
 * Refactor text formatting into being part of the UI rather than within the CLI?
 
 * Add a 'high-level' module similar to the CLI, but not coupled to it?
