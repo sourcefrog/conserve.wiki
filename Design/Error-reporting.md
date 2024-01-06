@@ -31,3 +31,5 @@ The Monitor can remember the number of errors, the full content of errors, or wr
 ## Transition
 
 Previously, many errors were reported through `tracing::error!`, and a special tracing subscriber was used to count errors. We're moving away from this approach so that we can capture more structured errors.
+
+In some cases errors are reported in the stats returned from a function, which helps with testing but makes the errors not observable if the function fails overall, so this is gradually being removed.
