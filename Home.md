@@ -20,3 +20,4 @@ These may be partly obsolete or inconsistent with what is now implemented.
 - [Validation](wiki/Validation)
 - [Scalability](wiki/Scalability)
 - [Restore scenarios](wiki/Restore-scenarios)
+- [Config file and profiles](wiki/Config)
